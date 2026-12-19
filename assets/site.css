@@ -1,0 +1,1301 @@
+:root {
+   color-scheme: light;
+   --bg: #fff;
+   --ink: #151515;
+   --ink-hover: #262626;
+   --ink-2: #858582;
+   --ink-3: #8c8c89;
+   --line: rgb(0 0 0 / .08);
+   --line-2: rgb(0 0 0 / .18);
+   --soft: #f4f4f3;
+   --soft-2: #ececea;
+   --lo: #a6a6a3;
+
+   --gutter: max(clamp(32px, 6vw, 128px), env(safe-area-inset-left), env(safe-area-inset-right));
+   --read-fs: clamp(18px, 1.5vw, 23px);
+   --note-fs: clamp(15px, 1.05vw, 16.5px);
+   --max: 1680px;
+   --side: max(var(--gutter), 50% - var(--max) / 2);
+   --sans: system-ui, -apple-system, sans-serif;
+   --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+   :root {
+      color-scheme: dark;
+      --bg: #0e0e0e;
+      --ink: #ececea;
+      --ink-hover: #dbdbd9;
+      --ink-2: #73736f;
+      --ink-3: #7b7b78;
+      --line: rgb(255 255 255 / .09);
+      --line-2: rgb(255 255 255 / .22);
+      --soft: #191918;
+      --soft-2: #222221;
+      --lo: #585855;
+   }
+}
+
+/* base ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+html {
+   -webkit-text-size-adjust: 100%;
+   text-size-adjust: 100%;
+   scroll-padding-top: 72px;
+}
+
+body {
+   margin: 0;
+   min-height: 100svh;
+   display: flex;
+   flex-direction: column;
+   background: var(--bg);
+   color: var(--ink-2);
+   font: 400 13.5px/1.62 var(--sans);
+   -webkit-font-smoothing: antialiased;
+   -moz-osx-font-smoothing: grayscale;
+   overflow-x: clip;
+}
+
+main {
+   flex: 1 0 auto;
+   overflow-x: clip;
+}
+
+img,
+svg {
+   display: block;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+ol,
+figure,
+blockquote {
+   margin: 0;
+}
+
+ul,
+ol {
+   padding: 0;
+   list-style: none;
+}
+
+a {
+   color: var(--ink);
+   text-decoration: none;
+}
+
+a:hover {
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 3px;
+   text-decoration-color: var(--ink-3);
+}
+
+button {
+   font: inherit;
+   color: inherit;
+}
+
+:focus-visible {
+   outline: 1.5px solid var(--ink);
+   outline-offset: 3px;
+   border-radius: 4px;
+}
+
+::selection {
+   background: var(--ink);
+   color: var(--bg);
+}
+
+.sr {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip-path: inset(50%);
+   white-space: nowrap;
+}
+
+.skip {
+   position: fixed;
+   z-index: 60;
+   left: var(--gutter);
+   top: 10px;
+   padding: 6px 10px;
+   border-radius: 6px;
+   background: var(--ink);
+   color: var(--bg);
+   transform: translateY(-200%);
+}
+
+.skip:focus {
+   transform: none;
+}
+
+.wrap {
+   width: 100%;
+   max-width: calc(var(--max) + var(--gutter) * 2);
+   margin-inline: auto;
+   padding-inline: var(--gutter);
+}
+
+/* buttons and chips ------------------------------------------------ */
+.btn {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   height: 40px;
+   padding: 0 18px;
+   border: 1px solid var(--line-2);
+   border-radius: 99px;
+   font-size: 13.5px;
+   font-weight: 600;
+   color: var(--ink);
+   white-space: nowrap;
+   transition: border-color .2s, background-color .2s, color .2s, transform .2s var(--ease);
+}
+
+.btn:hover {
+   text-decoration: none;
+   border-color: var(--ink-3);
+}
+
+.btn:active {
+   transform: scale(.97);
+}
+
+.btn--ink {
+   background: var(--ink);
+   border-color: var(--ink);
+   color: var(--bg);
+}
+
+.btn--ink:hover {
+   border-color: var(--ink);
+}
+
+@media (hover: hover) {
+   .btn--ink:hover {
+      background: var(--ink-hover);
+      border-color: var(--ink-hover);
+   }
+}
+
+.btn--soft {
+   background: var(--soft);
+   border-color: transparent;
+}
+
+.btn--soft:hover {
+   background: var(--soft-2);
+   border-color: transparent;
+}
+
+.btn--sm {
+   height: 33px;
+   padding: 0 15px;
+}
+
+.btn svg {
+   width: 13px;
+   height: 13px;
+   fill: currentColor;
+   margin-top: -2px;
+}
+
+.btn--ink {
+   box-shadow: 0 10px 18px -5px rgb(0 0 0 / .17), 0 4px 8px -4px rgb(0 0 0 / .16);
+}
+
+.btn:not(.btn--sm) {
+   height: 46px;
+   padding: 0 23px;
+   font-size: 14.5px;
+   letter-spacing: -.005em;
+}
+
+.btn--ink:not(.btn--sm) {
+   box-shadow: 0 13px 24px -6px rgb(0 0 0 / .17), 0 5px 10px -4px rgb(0 0 0 / .16);
+}
+
+.btn--ink:not(.btn--sm) svg {
+   width: 14px;
+   height: 14px;
+   margin-top: -2.5px;
+}
+
+.btn--ink:not(.btn--sm):has(svg) {
+   padding: 0 25px 0 21px;
+}
+
+.btn s {
+   font-weight: 500;
+   opacity: .5;
+   text-decoration-thickness: 1px;
+}
+
+.fine {
+   margin-top: 20px;
+   color: var(--ink-2);
+}
+
+.swap {
+   position: relative;
+}
+
+.sw {
+   display: inline-grid;
+}
+
+.sw>span,
+.swap>svg,
+.swap>.pro {
+   transition: opacity .3s var(--ease), filter .3s var(--ease), translate .4s var(--ease);
+}
+
+.sw-b {
+   position: absolute;
+   inset: 0;
+   display: grid;
+   place-items: center;
+   opacity: 0;
+   filter: blur(3px);
+   translate: 10px 0;
+}
+
+@media (hover: hover) {
+
+   .swap:hover .sw-a,
+   .swap:hover>svg,
+   .swap:hover>.pro {
+      opacity: 0;
+      filter: blur(3px);
+      translate: -10px 0;
+   }
+
+   .swap:hover .sw-b {
+      opacity: 1;
+      filter: none;
+      translate: none;
+   }
+}
+
+.fine .pro {
+   margin: 0;
+   top: 0;
+   font-size: 10.5px;
+}
+
+.pro {
+   display: inline-block;
+   margin-left: .6em;
+   padding: .3em .7em .32em;
+   border-radius: 99px;
+   background: var(--soft);
+   font: 600 max(11px, calc(var(--fs, 40px) * .27))/1 var(--sans);
+   font-style: normal;
+   letter-spacing: 0;
+   color: var(--ink-2);
+   vertical-align: middle;
+   position: relative;
+   top: -.14em;
+}
+
+.btn--ios:not(.btn--sm) {
+   gap: 8px;
+   padding: 0 14px 0 19px;
+}
+
+.btn--ios svg {
+   width: 16px;
+   height: 14.1px;
+   margin-top: -1px;
+}
+
+.btn .pro {
+   margin-left: 1px;
+   top: 0;
+   font-size: 10.5px;
+}
+
+.btn:not(.btn--sm) .pro {
+   font-size: 11px;
+}
+
+.btn--ios .pro {
+   background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+   .btn--ios .pro {
+      background: #2d2d2c;
+   }
+}
+
+.btn--ios.btn--sm {
+   gap: 6px;
+   padding: 0 8px 0 13px;
+}
+
+.btn--ios.btn--sm svg {
+   width: 13.5px;
+   height: 12px;
+}
+
+.btn--ink.btn--sm:has(svg) {
+   gap: 6px;
+   padding: 0 16px 0 13px;
+}
+
+.duo {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+}
+
+.controls {
+   position: fixed;
+   z-index: 30;
+   top: 18px;
+   right: calc(var(--side) - 6px);
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   line-height: 1;
+}
+
+.controls a:not(.btn) {
+   padding: 8px 6px;
+   color: var(--ink-2);
+}
+
+.controls a:not(.btn):hover {
+   color: var(--ink);
+   text-decoration: none;
+}
+
+.controls a[aria-current] {
+   color: var(--ink);
+   font-weight: 500;
+}
+
+/* the version: the portfolio's small outline badge */
+.controls .ver {
+   margin-left: 5px;
+   padding: 3px 5px 2px;
+   border: 1px solid var(--line-2);
+   border-radius: 5px;
+   font-size: 10.5px;
+   font-weight: 500;
+   letter-spacing: .01em;
+   vertical-align: 1px;
+}
+
+.controls>.btn {
+   margin: 0 6px;
+}
+
+.controls a:not(.btn),
+.controls>.btn {
+   transition: color .2s, background-color .2s, opacity .3s .12s, translate .45s var(--ease), transform .2s var(--ease), visibility 0s;
+}
+
+.is-past-cta .controls a:not(.btn),
+.is-past-cta .controls>.btn {
+   opacity: 0;
+   visibility: hidden;
+   translate: -8px 0;
+   transition: opacity .15s, translate .3s var(--ease), visibility 0s .15s;
+}
+
+.get {
+   position: absolute;
+   right: 6px;
+   top: 50%;
+   translate: 0 -50%;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   pointer-events: none;
+}
+
+.get .btn {
+   pointer-events: auto;
+   opacity: 0;
+   visibility: hidden;
+   transform: translateX(8px);
+   transition: opacity .25s, transform .45s var(--ease), visibility 0s .45s;
+}
+
+.is-past-cta .get .btn {
+   opacity: 1;
+   visibility: visible;
+   transform: none;
+   transition: opacity .3s .12s, transform .45s var(--ease);
+}
+
+.mini {
+   position: fixed;
+   z-index: 30;
+   top: 18px;
+   left: var(--side);
+   height: 30px;
+   display: flex;
+   align-items: center;
+   color: var(--ink);
+}
+
+.mini:hover {
+   text-decoration: none;
+}
+
+/* Hoy's wordmark at its own drawn size, in the page's ink */
+.mini .logo {
+   display: block;
+   flex: none;
+   width: 43px;
+   height: 25px;
+   fill: currentColor;
+}
+
+.narr {
+   margin: 0;
+   font-weight: 600;
+   font-size: var(--fs, clamp(26px, 3.4vw, 50px));
+   line-height: 1.16;
+   letter-spacing: -.024em;
+   color: var(--ink);
+   text-wrap: balance;
+}
+
+.narr .np {
+   display: block;
+}
+
+.narr .np+.np {
+   margin-top: .42em;
+}
+
+.block {
+   margin-top: clamp(120px, 14vw, 212px);
+}
+
+.say {
+   max-width: 21em;
+   margin-top: 20px;
+   font-size: clamp(28px, 3.25vw, 52px);
+   font-weight: 500;
+   line-height: 1.08;
+   letter-spacing: -.022em;
+   color: var(--ink);
+   text-wrap: pretty;
+}
+
+.lo {
+   color: var(--lo);
+}
+
+.faq {
+   max-width: 780px;
+   margin-top: clamp(32px, 3vw, 44px);
+}
+
+.faq details+details {
+   border-top: 1px solid var(--line);
+}
+
+.faq summary {
+   display: flex;
+   justify-content: space-between;
+   gap: 16px;
+   padding: 18px 0;
+   color: var(--ink);
+   font-size: var(--read-fs);
+   line-height: 1.4;
+   letter-spacing: -.012em;
+   cursor: pointer;
+   list-style: none;
+}
+
+.faq summary::-webkit-details-marker,
+.changes summary::-webkit-details-marker {
+   display: none;
+}
+
+.faq summary::after,
+.changes summary::after {
+   content: "";
+   flex: none;
+   align-self: flex-start;
+   width: 14px;
+   height: 14px;
+   margin-top: calc((1.4em - 14px) / 2);
+   background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+   color: var(--ink-2);
+   transition: rotate .3s var(--ease);
+}
+
+.faq details[open] summary::after,
+.changes[open] summary::after {
+   rotate: 45deg;
+}
+
+.faq .a {
+   max-width: 60ch;
+   padding: 0 0 20px;
+   font-size: var(--note-fs);
+   line-height: 1.55;
+   text-wrap: pretty;
+}
+
+.solo-more b {
+   color: var(--ink);
+   font-weight: 500;
+}
+
+.faq a,
+.colophon .by a,
+.legal a,
+.rel a,
+.solo-more a,
+.fine a {
+   font-weight: 500;
+   text-decoration: underline;
+   text-decoration-color: var(--line-2);
+   text-decoration-thickness: 1px;
+   text-underline-offset: 3px;
+   transition: text-decoration-color .2s;
+}
+
+.faq a:hover,
+.colophon .by a:hover,
+.legal a:hover,
+.rel a:hover,
+.solo-more a:hover,
+.fine a:hover {
+   text-decoration-color: currentColor;
+}
+
+.colophon {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   align-items: baseline;
+   gap: 20px 24px;
+   margin-top: clamp(80px, 9vw, 140px);
+   padding: 22px var(--side) clamp(40px, 6vw - 16px, 80px);
+   /* room below, so the page's last line breathes */
+   color: var(--ink-2);
+}
+
+.colophon .by {
+   letter-spacing: -.004em;
+}
+
+.colophon .me,
+.letter .me {
+   color: var(--ink);
+   font-weight: 500;
+}
+
+.colophon .also {
+   white-space: nowrap;
+}
+
+.colophon nav {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 4px 24px;
+}
+
+.colophon nav a {
+   color: var(--ink-2);
+   transition: color .2s;
+}
+
+.colophon nav a:hover {
+   color: var(--ink);
+   text-decoration: none;
+}
+
+.colophon nav a[aria-current] {
+   color: var(--ink);
+   font-weight: 500;
+}
+
+.edge {
+   position: fixed;
+   z-index: 15;
+   inset: 0 0 auto;
+   height: 76px;
+   --dir: to top;
+   --bk: .75;
+   --o: 0;
+   pointer-events: none;
+   visibility: hidden;
+   transition: visibility 0s .3s;
+}
+
+.edge>* {
+   position: absolute;
+   inset: 0;
+   opacity: var(--o, 1);
+   transition: opacity .3s;
+}
+
+.is-float .edge-t {
+   --o: 1;
+   visibility: visible;
+   transition: none;
+}
+
+.edge i {
+   -webkit-backdrop-filter: blur(calc(var(--b) * var(--bk, 1)));
+   backdrop-filter: blur(calc(var(--b) * var(--bk, 1)));
+   --m: linear-gradient(var(--dir), #0000 calc(var(--n) * 12.5%), #000 calc((var(--n) + 1) * 12.5%) calc((var(--n) + 2) * 12.5%), #0000 calc((var(--n) + 3) * 12.5%));
+   -webkit-mask: var(--m);
+   mask: var(--m);
+}
+
+.edge i:nth-child(1) {
+   --n: 0;
+   --b: .5px;
+}
+
+.edge i:nth-child(2) {
+   --n: 1;
+   --b: 1px;
+}
+
+.edge i:nth-child(3) {
+   --n: 2;
+   --b: 2px;
+}
+
+.edge i:nth-child(4) {
+   --n: 3;
+   --b: 4px;
+}
+
+.edge i:nth-child(5) {
+   --n: 4;
+   --b: 8px;
+}
+
+.edge i:nth-child(6) {
+   --n: 5;
+   --b: 16px;
+}
+
+.edge i:nth-child(7) {
+   --n: 6;
+   --b: 24px;
+}
+
+.edge i:nth-child(8) {
+   --n: 7;
+   --b: 36px;
+}
+
+.doc {
+   padding-top: clamp(124px, 17vh, 220px);
+}
+
+.doc>.say {
+   margin-top: 0;
+}
+
+.log,
+.legal,
+.letter,
+.doc>.duo {
+   max-width: 780px;
+   margin-top: clamp(32px, 3vw, 44px);
+}
+
+.log,
+.legal {
+   font-size: var(--note-fs);
+   line-height: 1.55;
+}
+
+.rel {
+   padding: 22px 0 26px;
+}
+
+.rel+.rel {
+   border-top: 1px solid var(--line);
+}
+
+.rel:first-child {
+   padding-top: 0;
+}
+
+.rel h2 {
+   display: flex;
+   align-items: baseline;
+   gap: .6em;
+   font-size: var(--read-fs);
+   font-weight: 400;
+   line-height: 1.4;
+   letter-spacing: -.012em;
+   color: var(--ink);
+}
+
+.rel time {
+   color: var(--ink-2);
+   font-variant-numeric: tabular-nums;
+}
+
+.rel .sub {
+   max-width: 60ch;
+   margin-top: 10px;
+   text-wrap: pretty;
+}
+
+.changes {
+   margin-top: 10px;
+}
+
+.changes summary {
+   display: flex;
+   justify-content: space-between;
+   gap: 16px;
+   padding: 6px 0;
+   line-height: 1.4;
+   color: var(--ink-2);
+   cursor: pointer;
+   list-style: none;
+   transition: color .2s;
+}
+
+.changes summary:hover {
+   color: var(--ink);
+}
+
+.rel ul {
+   display: grid;
+   gap: 9px;
+   margin: 10px 0 4px;
+}
+
+.rel li p {
+   max-width: 60ch;
+   text-wrap: pretty;
+}
+
+/* a change has no tag in front, in any release. Since 1.0 its first sentence is in ink and the rest of it quiet; the
+   pre-releases' are one quiet sentence. A big release tells its changes by part of the app, a heading over each
+   list, and one last line closes it */
+.rel li b {
+   font-weight: 400;
+   color: var(--ink);
+}
+
+.rel h3 {
+   margin-top: 32px;
+   font-size: var(--read-fs);
+   font-weight: 400;
+   line-height: 1.4;
+   letter-spacing: -.012em;
+   color: var(--ink);
+}
+
+.rel summary+h3 {
+   margin-top: 18px;
+}
+
+.changes>.sub {
+   margin-top: 24px;
+}
+
+/* terms, privacy */
+.legal p {
+   max-width: 64ch;
+   text-wrap: pretty;
+}
+
+.legal h2 {
+   margin: 44px 0 10px;
+   font-size: var(--read-fs);
+   font-weight: 400;
+   line-height: 1.4;
+   letter-spacing: -.012em;
+   color: var(--ink);
+}
+
+.legal p+p {
+   margin-top: 12px;
+}
+
+/* why: a letter on Monocle's ruled paper (trymonocle.app's letters, value for value). A hairline under every line
+   of type, so the words sit on it like a letter; a blank line between paragraphs is an empty rule. One size, the
+   reading type: the sentences that matter are in ink, the rest in the subtle grey. He signs it with Hoy's wordmark,
+   set as a word of the line, and the home page's pair of buttons stands under the sheet */
+.letter {
+   --lh: calc(var(--read-fs) * 1.6);
+   padding-top: calc(var(--lh) * .25);
+   font-size: var(--read-fs);
+   line-height: var(--lh);
+   letter-spacing: -.012em;
+   /* each rule sits a fifth of the type size under the baseline, so descenders cross it */
+   background: linear-gradient(transparent calc(var(--lh) - 1px), var(--line) 0) 0 calc(var(--read-fs) * -.2) / 100% var(--lh) content-box;
+   text-wrap: pretty;
+}
+
+/* the rules and the type keep step only where a line is a whole number of pixels high: Safari draws each rule's
+   tile at a whole number of the screen's pixels while the lines of type go on by the exact figure, so at a phone's
+   27.2 the rules crept up the type, a fifth of a pixel a line (a browser that cannot round keeps the exact figure) */
+@supports (width: round(1.5px, 1px)) {
+   .letter {
+      --lh: round(var(--read-fs) * 1.6, 1px);
+   }
+}
+
+.letter p+p {
+   margin-top: var(--lh);
+}
+
+.letter b {
+   font-weight: 400;
+   color: var(--ink);
+}
+
+/* (the wordmark: its h as tall as the type's, its foot on the baseline, in ink) */
+.letter .logo {
+   display: inline-block;
+   width: 1.65em;
+   height: .96em;
+   vertical-align: -.22em;
+   fill: currentColor;
+}
+
+/* ------------------------------------------------------------------ */
+/* one statement, centred: an invite, thanks, 404                      */
+/* ------------------------------------------------------------------ */
+/* The home page's hello, standing still: a face over two lines of its type (the second one the quiet half), the
+   buttons under them and a fine line, a little above the middle as the hello is. --fs is the hello's own measure
+   (hoy.js works it out the same way on the home page): 3.4% of the width, 7.2% on a phone, never more than 5.8% of
+   the height, from 24 to 52 */
+.solo main {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   padding: 104px var(--gutter) clamp(40px, 11vh, 132px);
+}
+
+.solo [hidden] {
+   display: none !important;
+}
+
+/* an invite's headline is the channel's name, whatever its host called it: one long word breaks, not the page */
+.solo .narr .np {
+   overflow-wrap: anywhere;
+}
+
+.solo-in {
+   --fs: clamp(24px, min(3.4vw, 5.8vh), 52px);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: calc(var(--fs) * .6);
+   width: min(var(--fs) * 20, 100%);
+   text-align: center;
+}
+
+@supports (height: 1svh) {
+   .solo-in {
+      --fs: clamp(24px, min(3.4vw, 5.8svh), 52px);
+   }
+}
+
+.solo .colophon {
+   margin-top: 0;
+}
+
+/* the face: the hello's size. A portrait has the hello's shadow and its ring (alive, as his face is there) */
+.solo-face {
+   position: relative;
+   flex: none;
+   width: calc(var(--fs) * 2.96);
+   height: calc(var(--fs) * 2.96);
+   border-radius: 50%;
+}
+
+.solo-face picture {
+   display: contents;
+}
+
+.solo-face img,
+.solo-face svg {
+   display: block;
+   width: 100%;
+   height: 100%;
+   border-radius: 50%;
+   object-fit: cover;
+}
+
+.solo-face--photo {
+   box-shadow: 0 calc(var(--fs) * .08) calc(var(--fs) * .3) rgb(0 0 0 / .2);
+}
+
+.solo-face--photo::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   border-radius: 50%;
+   border: calc(var(--fs) * .059) solid var(--ink);
+   opacity: 0;
+   pointer-events: none;
+}
+
+/* an invite's: the spot that is waiting for you, as the app draws someone who has not joined yet (a dashed outline:
+   LetterFace's "pending", face.js has the numbers) */
+.solo-face--spot {
+   color: rgb(0 0 0 / .5);
+}
+
+.solo-face--spot svg {
+   overflow: visible;
+   border-radius: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+   .solo-face--spot {
+      color: rgb(255 255 255 / .55);
+   }
+}
+
+.solo-go {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   margin-top: calc(var(--fs) * .32);
+}
+
+.solo .ctas {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 12px;
+}
+
+.solo .fine {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 7px;
+   margin: 26px 0 0;
+}
+
+/* an invite's two downloads: the one this screen can run is the button beside Open in Hoy, the other a link on the
+   line under the pair. On a Mac: Download for Mac, over "iOS / iPadOS". On a phone or a tablet the other way round:
+   iOS / iPadOS, over "Download for Mac". Which it is: whether the main pointer is a finger. An iPhone's and an
+   iPad's is, with a trackpad attached too; a Mac's is its trackpad or mouse, also where its screen takes touch (so
+   not any-pointer, which asks whether anything there can be touched) and however narrow its window (so not a width).
+   Both are in the page and one of each shows; a button in its row and the line are flex boxes alike */
+.solo .on-ios {
+   display: none;
+}
+
+@media (pointer: coarse) {
+   .solo .on-mac {
+      display: none;
+   }
+
+   .solo .on-ios {
+      display: flex;
+   }
+}
+
+/* under it, where a page has more to say: the body's type, quiet */
+.solo-more {
+   display: grid;
+   justify-items: center;
+   gap: 6px;
+   max-width: 46ch;
+   margin-top: clamp(36px, 7vh, 72px);
+   text-align: center;
+   text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ */
+/* phone                                                               */
+/* ------------------------------------------------------------------ */
+@media (max-width: 720px) {
+   :root {
+      --gutter: max(24px, env(safe-area-inset-left), env(safe-area-inset-right));
+      --read-fs: 17px;
+   }
+
+   .controls {
+      top: 11px;
+      right: calc(var(--side) - 8px);
+      gap: 6px;
+   }
+
+   .get {
+      right: 8px;
+   }
+
+   .controls a:not(.btn) {
+      padding: 12px 8px;
+   }
+
+   .controls .follow {
+      display: none;
+   }
+
+   /* beside the wordmark a phone has room for two links and the pill: "why Hoy?" and "what's new" ("follow on X" is in the foot too) */
+   .controls .ver {
+      display: none;
+   }
+
+   .controls>.btn {
+      margin: 0 8px 0 4px;
+   }
+
+   .btn--sm {
+      height: 36px;
+   }
+
+   .mini {
+      top: 11px;
+      height: 38px;
+   }
+
+   .block {
+      margin-top: 112px;
+   }
+
+   .say {
+      font-size: clamp(27px, 7.6vw, 36px);
+      line-height: 1.1;
+   }
+
+   .colophon {
+      flex-direction: column;
+   }
+
+   .doc {
+      padding-top: 104px;
+   }
+
+   .solo main {
+      padding-top: 88px;
+   }
+
+   .solo-in {
+      --fs: clamp(24px, min(7.2vw, 5.8vh), 52px);
+   }
+
+   @supports (height: 1svh) {
+      .solo-in {
+         --fs: clamp(24px, min(7.2vw, 5.8svh), 52px);
+      }
+   }
+}
+
+/* on a phone the bar's buttons have fewer words and their marks. The words a roomy bar adds are marked in both
+   (.get-more: "Download for " and " / iPadOS") and left out here; the link keeps its full name (aria-label). The
+   second label of its hover goes too, or the button would stay that wide. The pair is a little tighter here, for
+   the room beside the wordmark */
+@media (max-width: 560px) {
+   .get {
+      gap: 6px;
+   }
+
+   .get .get-more,
+   .get .sw-b {
+      display: none;
+   }
+
+   .get .swap:hover .sw-a,
+   .get .swap:hover>svg,
+   .get .swap:hover>.pro {
+      opacity: 1;
+      filter: none;
+      translate: none;
+   }
+
+   .btn--ios.btn--sm {
+      padding: 0 7px 0 11px;
+   }
+
+   .duo {
+      flex-direction: column;
+      align-items: stretch;
+      width: fit-content;
+      gap: 10px;
+   }
+}
+
+/* (two links and the pill are one too many beside the wordmark on the narrowest phones: "what's new" is in the foot
+   too, and "why Hoy?" stays) */
+@media (max-width: 370px) {
+   .controls .news {
+      display: none;
+   }
+}
+
+/* (under 300, narrower than any phone that can run this page, the pair has no room beside the wordmark: iOS / iPadOS
+   stays out and the button says all of it again) */
+@media (max-width: 299px) {
+   .get .btn--ios {
+      display: none;
+   }
+
+   .get .get-more {
+      display: inline;
+   }
+}
+
+/* ------------------------------------------------------------------ */
+/* motion                                                              */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+
+   /* a page arrives like Monocle's: its words rise, one after the other */
+   .js .controls,
+   .js .mini {
+      animation: rise .9s var(--ease) .3s backwards;
+   }
+
+   .js .doc>*,
+   .js .solo-in>*,
+   .js .solo-more {
+      animation: rise .9s var(--ease) backwards;
+   }
+
+   .js .doc> :nth-child(2),
+   .js .solo-in> :nth-child(2) {
+      animation-delay: 60ms;
+   }
+
+   .js .doc> :nth-child(3),
+   .js .solo-in> :nth-child(3) {
+      animation-delay: 120ms;
+   }
+
+   .js .solo-more {
+      animation-delay: 200ms;
+   }
+
+   /* each section of the home page, once it scrolls in (site.js) */
+   .js .will-rise:not(.is-seen)>* {
+      opacity: 0;
+   }
+
+   .js .will-rise.is-seen>* {
+      animation: rise .9s var(--ease) backwards;
+   }
+
+   .js .will-rise.is-seen> :nth-child(2) {
+      animation-delay: .07s;
+   }
+
+   .js .will-rise.is-seen> :nth-child(3) {
+      animation-delay: .14s;
+   }
+
+   .js .will-rise.is-seen> :nth-child(4) {
+      animation-delay: .21s;
+   }
+
+   /* a face on a page of its own is as alive as the hello's: it comes up, then bobs, and a portrait has the ring.
+     Settled, it eases up into its bob from rest, as the hello's does (starting the bob itself there was a 2.5px step) */
+   .js .solo-in>.solo-face {
+      animation: rise .9s var(--ease) backwards, bob-in .95s ease-in-out .9s both, bob 1.9s ease-in-out 1.85s infinite alternate;
+   }
+
+   .solo-face--photo::after {
+      animation: hf-sonar-s 2.5s cubic-bezier(0, 0, .58, 1) 1.2s infinite, hf-sonar-o 2.5s 1.2s infinite;
+   }
+
+   /* and the spot that waits is not still either: its dashes go round, slowly (one dash and its gap every 2.4s, so
+     a turn of its 21 takes 50.4s). The circle turns; the dashes do not slide along it. Sliding, each one passed the
+     place where the line begins and ends (3 o'clock), and there Chrome draws it up to .8 of a unit short: a twitch */
+   .solo-face--spot circle {
+      transform-origin: 50px 50px;
+      animation: spot 50.4s linear infinite;
+   }
+}
+
+@keyframes rise {
+   from {
+      opacity: 0;
+      transform: translateY(8px);
+   }
+}
+
+@keyframes bob-in {
+   from {
+      translate: 0 0;
+   }
+
+   to {
+      translate: 0 -2.5px;
+   }
+}
+
+@keyframes bob {
+   from {
+      translate: 0 -2.5px;
+   }
+
+   to {
+      translate: 0 2.5px;
+   }
+}
+
+@keyframes spot {
+   to {
+      transform: rotate(360deg);
+   }
+}
+
+/* the ring round a face that is active now, the app's (the faces it rings in the menu bar and the phone are in hoy.css) */
+@keyframes hf-sonar-s {
+   to {
+      scale: 1.22;
+   }
+}
+
+@keyframes hf-sonar-o {
+   0% {
+      opacity: 0;
+      animation-timing-function: cubic-bezier(.42, 0, 1, 1);
+   }
+
+   20% {
+      opacity: .64;
+      animation-timing-function: cubic-bezier(0, 0, .58, 1);
+   }
+
+   100% {
+      opacity: 0;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+   *,
+   *::before,
+   *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+   }
+}

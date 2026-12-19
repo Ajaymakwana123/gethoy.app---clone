@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hoy · Drop anything to anyone from your Mac menu bar</title>
+  <meta name="description"
+    content="Hoy puts your people in your Mac's menu bar. Drop files on faces, hold to talk, share your screen. No sign-up, no server, just your iCloud.">
+  <link rel="canonical" href="https://gethoy.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hoy">
+  <meta property="og:url" content="https://gethoy.app/">
+  <meta property="og:title" content="Hoy · Drop anything to anyone from your Mac menu bar">
+  <meta property="og:description"
+    content="Hoy puts your people in your Mac's menu bar. Drop files on faces, hold to talk, share your screen. No sign-up, no server, just your iCloud.">
+  <meta property="og:image" content="https://gethoy.app/assets/img/og-v2.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"
+    content="Hoy: four faces in a Mac's menu bar, and under them a picture being dropped on a card that says Drop to Hana.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@heyiamdk">
+  <meta name="twitter:title" content="Hoy · Drop anything to anyone from your Mac menu bar">
+  <meta name="twitter:description"
+    content="Hoy puts your people in your Mac's menu bar. Drop files on faces, hold to talk, share your screen. No sign-up, no server, just your iCloud.">
+  <meta name="twitter:image" content="https://gethoy.app/assets/img/og-v2.jpg">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/hoy.css">
+  <script>(function () { var r = document.documentElement, q = /[?&]at=/.test(location.search); if (q || !matchMedia("(prefers-reduced-motion: reduce)").matches) r.classList.add("js"); if (q) r.classList.add("is-frozen") })()</script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/face.js"></script>
+  <script defer src="assets/field.js"></script>
+  <script defer src="assets/hoy.js" onerror="document.documentElement.classList.remove('js')"></script>
+
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- glyphs: the app's SF Symbols, redrawn -->
+  <svg class="glyphs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="g-expand" viewBox="0 0 16 16">
+      <path d="M7 13H3V9M9 3h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+        stroke-linejoin="round" fill="none" />
+    </symbol>
+    <symbol id="g-trash" viewBox="0 0 16 16">
+      <path
+        d="M3 4.4h10M6.4 4.2V3a.8.8 0 0 1 .8-.8h1.6a.8.8 0 0 1 .8.8v1.2M4.3 4.6l.5 7.6a1.4 1.4 0 0 0 1.4 1.3h3.6a1.4 1.4 0 0 0 1.4-1.3l.5-7.6M6.7 7v4M9.3 7v4"
+        fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="g-pointer" viewBox="0 0 20 28">
+      <path d="M2 2v20.4l5-4.6 3.3 7.6 3.4-1.5-3.3-7.5h7Z" fill="#000" stroke="#fff" stroke-width="1.6"
+        stroke-linejoin="round" />
+    </symbol>
+    <!-- SF Symbols, as outlines (tools/glyphs.swift): checkmark (a to-do's tick), the Mac's own menu bar items
+       personalhotspot, battery.100percent and switch.2, and the composer's chips waveform.mid, record.circle.fill,
+       plus and video in Semibold, play.fill and pause.fill for a take's time chip, link for the ending's line, and the
+       phone's own: magnifyingglass,
+       gearshape and chevron.down. The chips' and the take's outlines have room round them in their frames, so no edge
+       is cut where the frame ends -->
+    <symbol id="s-check" viewBox="0 0 87.93 85.64">
+      <path
+        d="M33.92 85.64Q30.01 85.64 27.28 82.32L2.02 51.14Q0.92 49.86 0.46 48.64Q0 47.42 0 46.12Q0 43.21 1.94 41.29Q3.89 39.38 6.88 39.38Q10.24 39.38 12.54 42.27L33.73 69.12L75.09 3.57Q76.35 1.62 77.73 0.81Q79.1 0 81.17 0Q84.12 0 86.03 1.86Q87.93 3.72 87.93 6.62Q87.93 7.77 87.55 8.94Q87.16 10.12 86.33 11.41L40.62 82.12Q38.27 85.64 33.92 85.64Z" />
+    </symbol>
+    <symbol id="s-hotspot" viewBox="0 0 119.87 79.49">
+      <path
+        d="M60.79 79.49Q52.49 79.49 46.09 75.88Q39.7 72.27 36.06 65.87Q32.42 59.47 32.42 51.07Q32.42 42.72 36.06 36.3Q39.7 29.88 46.09 26.29Q52.49 22.71 60.79 22.71L71.09 22.71Q71.73 23.88 72.05 25.22Q72.36 26.56 72.39 27.93Q72.41 29.3 72.27 30.57L61.33 30.57Q55.37 30.57 50.71 33.18Q46.04 35.79 43.41 40.43Q40.77 45.07 40.77 51.07Q40.77 57.13 43.41 61.77Q46.04 66.41 50.68 69.02Q55.32 71.63 61.33 71.63L90.92 71.63Q96.92 71.63 101.56 69.02Q106.2 66.41 108.86 61.77Q111.52 57.13 111.52 51.07Q111.52 45.9 109.52 41.72Q107.52 37.55 103.93 34.81Q100.34 32.08 95.56 31.15L93.99 31.15Q94.09 29.39 94.07 27.1Q94.04 24.8 93.7 22.95L95.41 22.95Q102.64 23.78 108.15 27.54Q113.67 31.3 116.77 37.35Q119.87 43.41 119.87 51.07Q119.87 59.47 116.24 65.87Q112.6 72.27 106.2 75.88Q99.8 79.49 91.5 79.49ZM59.08 56.79L48.73 56.79Q48.14 55.57 47.83 54.25Q47.51 52.93 47.46 51.59Q47.41 50.24 47.61 48.93L58.5 48.93Q64.5 48.93 69.14 46.31Q73.78 43.7 76.42 39.06Q79.05 34.42 79.05 28.37Q79.05 22.36 76.42 17.72Q73.78 13.09 69.14 10.47Q64.5 7.86 58.5 7.86L28.91 7.86Q22.9 7.86 18.26 10.47Q13.62 13.09 10.99 17.72Q8.35 22.36 8.35 28.37Q8.35 33.59 10.35 37.77Q12.35 41.94 15.92 44.68Q19.48 47.41 24.17 48.29L25.78 48.29Q25.73 49.56 25.78 52.05Q25.83 54.54 26.17 56.49L24.46 56.49Q17.24 55.71 11.72 51.95Q6.2 48.19 3.1 42.16Q0 36.13 0 28.37Q0 20.02 3.64 13.6Q7.28 7.18 13.67 3.59Q20.07 0 28.37 0L59.08 0Q67.33 0 73.73 3.59Q80.13 7.18 83.76 13.6Q87.4 20.02 87.4 28.37Q87.4 36.77 83.76 43.16Q80.13 49.56 73.73 53.17Q67.33 56.79 59.08 56.79Z" />
+    </symbol>
+    <symbol id="s-battery" viewBox="0 0 144.53 66.06">
+      <path
+        d="M22.12 52.54Q19.63 52.54 18.04 52.12Q16.46 51.71 15.43 50.68Q14.4 49.66 13.99 48.1Q13.57 46.53 13.57 43.99L13.57 22.17Q13.57 19.58 13.99 17.99Q14.4 16.41 15.43 15.38Q16.41 14.36 18.02 13.94Q19.63 13.53 22.27 13.53L106.74 13.53Q109.23 13.53 110.82 13.94Q112.4 14.36 113.43 15.38Q114.45 16.41 114.87 17.97Q115.28 19.53 115.28 22.07L115.28 43.99Q115.28 48.78 113.43 50.68Q112.4 51.71 110.82 52.12Q109.23 52.54 106.74 52.54ZM26.03 66.06Q19.78 66.06 14.62 65.06Q9.47 64.06 5.71 60.3Q1.95 56.59 0.98 51.44Q0 46.29 0 40.04L0 25.88Q0 19.78 1 14.65Q2 9.52 5.71 5.76Q9.47 2.05 14.62 1.03Q19.78 0 25.93 0L102.78 0Q109.03 0 114.21 1Q119.38 2 123.14 5.76Q126.86 9.47 127.86 14.62Q128.86 19.78 128.86 26.03L128.86 40.04Q128.86 46.29 127.86 51.44Q126.86 56.59 123.14 60.3Q119.38 64.06 114.21 65.06Q109.03 66.06 102.78 66.06ZM24.71 58.2L104.15 58.2Q107.91 58.2 111.55 57.5Q115.19 56.79 117.38 54.59Q119.63 52.34 120.31 48.75Q121 45.17 121 41.36L121 24.66Q121 20.9 120.31 17.31Q119.63 13.72 117.38 11.47Q115.19 9.28 111.55 8.57Q107.91 7.86 104.15 7.86L24.85 7.86Q21 7.86 17.31 8.54Q13.62 9.23 11.43 11.47Q9.23 13.67 8.54 17.31Q7.86 20.95 7.86 24.8L7.86 41.36Q7.86 45.17 8.54 48.75Q9.23 52.34 11.43 54.59Q13.67 56.79 17.31 57.5Q20.95 58.2 24.71 58.2ZM135.5 45.65L135.5 20.41Q137.45 20.51 139.55 22.12Q141.65 23.73 143.09 26.51Q144.53 29.3 144.53 33.01Q144.53 36.77 143.09 39.55Q141.65 42.33 139.55 43.92Q137.45 45.51 135.5 45.65Z" />
+    </symbol>
+    <symbol id="s-control" viewBox="0 0 93.12 92.19">
+      <path
+        d="M23.05 44.53Q16.65 44.53 11.43 41.75Q6.2 38.96 3.1 33.94Q0 28.91 0 22.27Q0 15.62 3.1 10.6Q6.2 5.57 11.43 2.78Q16.65 0 23.05 0L70.07 0Q76.46 0 81.69 2.78Q86.91 5.57 90.01 10.6Q93.12 15.62 93.12 22.27Q93.12 28.91 90.01 33.94Q86.91 38.96 81.69 41.75Q76.46 44.53 70.07 44.53ZM23.05 37.16L70.07 37.16Q74.32 37.16 77.81 35.28Q81.3 33.4 83.37 30.05Q85.45 26.71 85.45 22.27Q85.45 17.82 83.37 14.48Q81.3 11.13 77.81 9.25Q74.32 7.37 70.07 7.37L23.05 7.37Q18.8 7.37 15.31 9.25Q11.82 11.13 9.74 14.48Q7.67 17.82 7.67 22.27Q7.67 26.71 9.74 30.05Q11.82 33.4 15.31 35.28Q18.8 37.16 23.05 37.16ZM23.05 33.84Q19.73 33.84 17.02 32.37Q14.31 30.91 12.7 28.3Q11.08 25.68 11.08 22.22Q11.08 18.75 12.7 16.16Q14.31 13.57 17.02 12.11Q19.73 10.64 23.05 10.64L37.26 10.64Q40.58 10.64 43.29 12.11Q46 13.57 47.61 16.19Q49.22 18.8 49.22 22.27Q49.22 25.73 47.61 28.32Q46 30.91 43.29 32.37Q40.58 33.84 37.26 33.84ZM20.9 92.19Q15.09 92.19 10.35 89.67Q5.62 87.16 2.81 82.64Q0 78.12 0 72.12Q0 66.11 2.81 61.6Q5.62 57.08 10.35 54.57Q15.09 52.05 20.9 52.05L72.22 52.05Q78.03 52.05 82.76 54.57Q87.5 57.08 90.31 61.6Q93.12 66.11 93.12 72.12Q93.12 78.12 90.31 82.64Q87.5 87.16 82.76 89.67Q78.03 92.19 72.22 92.19ZM58.06 84.72L73 84.72Q76.66 84.72 79.61 83.13Q82.57 81.54 84.3 78.71Q86.04 75.88 86.04 72.12Q86.04 68.36 84.3 65.5Q82.57 62.65 79.61 61.06Q76.66 59.47 73 59.47L58.06 59.47Q54.44 59.47 51.49 61.06Q48.54 62.65 46.78 65.48Q45.02 68.31 45.02 72.07Q45.02 75.88 46.78 78.71Q48.54 81.54 51.49 83.13Q54.44 84.72 58.06 84.72Z" />
+    </symbol>
+    <symbol id="s-appstore" viewBox="0 0 583 515">
+      <path
+        d="M290 46.36L306.2 18.36C316.2 0.860035 338.5 -5.03997 356 4.96003C373.5 14.96 379.4 37.26 369.4 54.76L213.3 324.96H326.2C362.8 324.96 383.3 367.96 367.4 397.76H36.4C16.2 397.76 0 381.56 0 361.36C0 341.16 16.2 324.96 36.4 324.96H129.2L248 119.06L210.9 54.66C200.9 37.16 206.8 15.06 224.3 4.86003C241.8 -5.13997 263.9 0.760029 274.1 18.26L290 46.36ZM149.6 435.26L114.6 495.96C104.6 513.46 82.3 519.36 64.8 509.36C47.3 499.36 41.4 477.06 51.4 459.56L77.4 414.56C106.8 405.46 130.7 412.46 149.6 435.26ZM451 325.16H545.7C565.9 325.16 582.1 341.36 582.1 361.56C582.1 381.76 565.9 397.96 545.7 397.96H493.1L528.6 459.56C538.6 477.06 532.7 499.16 515.2 509.36C497.7 519.36 475.6 513.46 465.4 495.96C405.6 392.26 360.7 314.66 330.9 262.96C300.4 210.36 322.2 157.56 343.7 139.66C367.6 180.66 403.3 242.56 451 325.16Z" />
+    </symbol>
+    <symbol id="s-bell" viewBox="-6 -6 104.14 114.78">
+      <path
+        d="M7.37 83.2Q3.91 83.2 1.95 81.59Q0 79.98 0 77.29Q0 74.85 1.42 72.56Q2.83 70.26 4.96 68.07Q7.08 65.87 9.18 63.67Q10.79 62.01 11.69 59.33Q12.6 56.64 13.04 53.61Q13.48 50.59 13.67 47.75Q13.82 38.38 15.67 31.05Q17.53 23.73 21.51 18.75Q25.49 13.77 31.98 11.43Q33.35 6.64 37.01 3.32Q40.67 0 46.04 0Q51.46 0 55.13 3.32Q58.79 6.64 60.16 11.43Q66.65 13.77 70.61 18.75Q74.56 23.73 76.44 31.05Q78.32 38.38 78.47 47.75Q78.66 50.59 79.1 53.61Q79.54 56.64 80.44 59.33Q81.35 62.01 82.96 63.67Q85.06 65.87 87.18 68.07Q89.31 70.26 90.72 72.56Q92.14 74.85 92.14 77.29Q92.14 79.98 90.19 81.59Q88.23 83.2 84.77 83.2ZM46.04 102.78Q41.94 102.78 38.67 100.98Q35.4 99.17 33.4 96.24Q31.4 93.31 31.1 89.89L61.04 89.89Q60.69 93.31 58.72 96.24Q56.74 99.17 53.47 100.98Q50.2 102.78 46.04 102.78Z" />
+    </symbol>
+    <symbol id="s-copy" viewBox="-6 -6 115.32 114.29">
+      <path
+        d="M15.33 79.69Q7.67 79.69 3.83 75.9Q0 72.12 0 64.55L0 15.14Q0 7.57 3.83 3.78Q7.67 0 15.33 0L64.36 0Q71.97 0 75.81 3.81Q79.64 7.62 79.64 15.14L79.64 26.27L71.78 26.27L71.78 15.58Q71.78 11.77 69.8 9.81Q67.82 7.86 64.21 7.86L15.43 7.86Q11.77 7.86 9.81 9.81Q7.86 11.77 7.86 15.58L7.86 64.11Q7.86 67.92 9.81 69.87Q11.77 71.83 15.43 71.83L27.69 71.83L27.69 79.69ZM39.01 102.29Q31.35 102.29 27.51 98.51Q23.68 94.73 23.68 87.16L23.68 37.74Q23.68 30.18 27.51 26.39Q31.35 22.61 39.01 22.61L88.04 22.61Q95.65 22.61 99.49 26.42Q103.32 30.22 103.32 37.74L103.32 87.16Q103.32 94.68 99.49 98.49Q95.65 102.29 88.04 102.29ZM39.11 94.43L87.89 94.43Q91.5 94.43 93.48 92.48Q95.46 90.53 95.46 86.72L95.46 38.18Q95.46 34.38 93.48 32.42Q91.5 30.47 87.89 30.47L39.11 30.47Q35.45 30.47 33.5 32.42Q31.54 34.38 31.54 38.18L31.54 86.72Q31.54 90.53 33.5 92.48Q35.45 94.43 39.11 94.43Z" />
+    </symbol>
+    <symbol id="s-tick" viewBox="-6 -6 96.13 95.45">
+      <path
+        d="M31.84 83.45Q28.96 83.45 26.76 80.62L1.42 48.34Q0.68 47.46 0.34 46.56Q0 45.65 0 44.78Q0 42.77 1.32 41.48Q2.64 40.19 4.69 40.19Q7.13 40.19 8.89 42.58L31.64 72.36L75.49 2.49Q76.37 1.12 77.29 0.56Q78.22 0 79.69 0Q81.69 0 82.91 1.22Q84.13 2.44 84.13 4.44Q84.13 5.32 83.84 6.18Q83.54 7.03 82.91 8.06L36.77 80.71Q34.96 83.45 31.84 83.45Z" />
+    </symbol>
+    <symbol id="s-link" viewBox="-6 -6 118.1 118.16">
+      <path
+        d="M56.37 32.16Q60.3 32.94 63.2 34.47Q66.11 35.99 68.11 38.04Q74.29 44.17 76.33 51.57Q78.36 58.96 76.32 66.35Q74.27 73.73 68.18 79.82L50.98 97.03Q44.93 103.09 37.55 105.14Q30.18 107.18 22.78 105.15Q15.38 103.12 9.21 96.93Q3.07 90.81 1.02 83.4Q-1.02 76 1.02 68.62Q3.07 61.23 9.16 55.16L22.94 41.47Q22.12 44.64 22.51 48.09Q22.9 51.55 24.18 54.44L16.69 61.91Q12.66 65.96 11.32 70.8Q9.99 75.64 11.34 80.51Q12.69 85.39 16.74 89.45Q20.77 93.5 25.64 94.83Q30.5 96.16 35.35 94.82Q40.2 93.48 44.23 89.45L60.66 73.07Q64.69 69.03 66.02 64.19Q67.34 59.34 65.98 54.46Q64.63 49.59 60.58 45.53Q58.47 43.4 55.39 42.06Q52.31 40.72 48.25 40.31ZM49.73 74Q45.82 73.23 42.91 71.7Q40 70.17 37.99 68.12Q31.81 61.99 29.78 54.6Q27.75 47.2 29.79 39.82Q31.83 32.45 37.94 26.34L55.08 9.18Q61.19 3.07 68.56 1.03Q75.94 -1.02 83.33 1.02Q90.72 3.06 96.91 9.23Q103.03 15.37 105.08 22.77Q107.12 30.17 105.08 37.55Q103.04 44.93 96.95 51L83.17 64.71Q84 61.53 83.6 58.09Q83.21 54.65 81.94 51.72L89.41 44.25Q93.44 40.22 94.78 35.37Q96.11 30.52 94.76 25.66Q93.41 20.79 89.38 16.74Q85.29 12.68 80.45 11.34Q75.61 10 70.76 11.34Q65.92 12.68 61.85 16.73L45.45 33.11Q41.42 37.14 40.08 41.98Q38.73 46.82 40.08 51.7Q41.44 56.57 45.52 60.65Q47.65 62.77 50.72 64.1Q53.79 65.44 57.85 65.85Z" />
+    </symbol>
+    <symbol id="s-search" viewBox="-6 -6 107.41 108.34">
+      <path
+        d="M0 38.96Q0 30.91 3.03 23.85Q6.05 16.8 11.43 11.43Q16.8 6.05 23.85 3.03Q30.91 0 38.96 0Q47.02 0 54.08 3.03Q61.13 6.05 66.5 11.43Q71.88 16.8 74.9 23.85Q77.93 30.91 77.93 38.96Q77.93 45.65 75.81 51.66Q73.68 57.67 69.92 62.55L93.8 86.57Q94.58 87.35 95 88.38Q95.41 89.4 95.41 90.58Q95.41 92.19 94.7 93.51Q93.99 94.82 92.72 95.58Q91.46 96.34 89.79 96.34Q88.62 96.34 87.57 95.92Q86.52 95.51 85.64 94.68L61.62 70.61Q56.84 74.02 51.07 75.98Q45.31 77.93 38.96 77.93Q30.91 77.93 23.85 74.9Q16.8 71.88 11.43 66.5Q6.05 61.13 3.03 54.08Q0 47.02 0 38.96ZM8.35 38.96Q8.35 45.31 10.72 50.85Q13.09 56.4 17.31 60.6Q21.53 64.79 27.08 67.19Q32.62 69.58 38.96 69.58Q45.31 69.58 50.85 67.19Q56.4 64.79 60.6 60.6Q64.79 56.4 67.19 50.85Q69.58 45.31 69.58 38.96Q69.58 32.62 67.19 27.08Q64.79 21.53 60.6 17.31Q56.4 13.09 50.85 10.72Q45.31 8.35 38.96 8.35Q32.62 8.35 27.08 10.72Q21.53 13.09 17.31 17.31Q13.09 21.53 10.72 27.08Q8.35 32.62 8.35 38.96Z" />
+    </symbol>
+    <symbol id="s-gear" viewBox="-6 -6 116.49 116.39">
+      <path
+        d="M47.31 104.39Q44.48 104.39 42.43 102.81Q40.38 101.22 39.79 98.49L37.65 89.36L36.08 88.82L28.17 93.7Q25.78 95.17 23.19 94.85Q20.61 94.53 18.6 92.53L11.82 85.74Q9.77 83.69 9.45 81.13Q9.13 78.56 10.64 76.22L15.58 68.31L15.04 66.85L5.91 64.7Q3.22 64.11 1.61 62.04Q0 59.96 0 57.18L0 47.51Q0 44.73 1.59 42.68Q3.17 40.62 5.91 39.99L14.94 37.79L15.53 36.23L10.6 28.32Q9.08 25.98 9.4 23.41Q9.72 20.85 11.77 18.8L18.55 11.96Q20.56 10.01 23.12 9.67Q25.68 9.33 28.08 10.79L35.99 15.67L37.65 15.04L39.79 5.91Q40.38 3.22 42.43 1.61Q44.48 0 47.31 0L57.18 0Q60.01 0 62.04 1.61Q64.06 3.22 64.7 5.91L66.8 15.04L68.46 15.67L76.42 10.79Q78.76 9.33 81.35 9.67Q83.94 10.01 85.89 11.96L92.72 18.8Q94.78 20.85 95.07 23.41Q95.36 25.98 93.9 28.32L88.92 36.23L89.55 37.79L98.58 39.99Q101.27 40.62 102.88 42.68Q104.49 44.73 104.49 47.51L104.49 57.18Q104.49 59.96 102.88 62.04Q101.27 64.11 98.58 64.7L89.45 66.85L88.87 68.31L93.85 76.22Q95.31 78.56 95 81.13Q94.68 83.69 92.68 85.74L85.84 92.53Q83.84 94.53 81.25 94.85Q78.66 95.17 76.32 93.7L68.36 88.82L66.8 89.36L64.7 98.49Q64.06 101.22 62.04 102.81Q60.01 104.39 57.18 104.39ZM48.1 96.78L56.4 96.78Q57.62 96.78 57.76 95.65L60.74 83.54Q62.99 83.01 64.99 82.15Q66.99 81.3 68.55 80.32L79.2 86.87Q80.22 87.55 81.05 86.62L86.77 80.86Q87.6 80.13 86.96 79.05L80.42 68.51Q81.3 66.94 82.15 64.94Q83.01 62.94 83.59 60.69L95.75 57.81Q96.88 57.62 96.88 56.4L96.88 48.24Q96.88 47.07 95.75 46.83L83.64 43.9Q83.06 41.5 82.13 39.45Q81.2 37.4 80.52 36.04L87.01 25.49Q87.7 24.41 86.87 23.58L81.1 17.92Q80.22 17.14 79.2 17.68L68.6 24.12Q66.99 23.24 65.01 22.39Q63.04 21.53 60.74 20.95L57.76 8.74Q57.62 7.62 56.4 7.62L48.1 7.62Q46.88 7.62 46.68 8.74L43.8 20.85Q41.6 21.44 39.48 22.31Q37.35 23.19 35.79 24.07L25.24 17.68Q24.22 17.14 23.39 17.92L17.58 23.58Q16.8 24.41 17.43 25.49L23.93 36.04Q23.29 37.4 22.34 39.45Q21.39 41.5 20.8 43.9L8.74 46.83Q7.62 47.07 7.62 48.24L7.62 56.4Q7.62 57.62 8.74 57.81L20.85 60.69Q21.44 62.94 22.31 64.94Q23.19 66.94 24.02 68.51L17.48 79.05Q16.89 80.13 17.68 80.86L23.44 86.62Q24.27 87.55 25.24 86.87L35.89 80.32Q37.45 81.3 39.48 82.15Q41.5 83.01 43.75 83.54L46.68 95.65Q46.88 96.78 48.1 96.78ZM52.25 70.8Q47.07 70.8 42.85 68.29Q38.62 65.77 36.13 61.55Q33.64 57.32 33.64 52.2Q33.64 47.02 36.13 42.82Q38.62 38.62 42.85 36.11Q47.07 33.59 52.25 33.59Q57.37 33.59 61.6 36.11Q65.82 38.62 68.33 42.82Q70.85 47.02 70.85 52.2Q70.85 57.32 68.33 61.55Q65.82 65.77 61.6 68.29Q57.37 70.8 52.25 70.8ZM52.25 63.23Q55.27 63.23 57.79 61.74Q60.3 60.25 61.79 57.74Q63.28 55.22 63.28 52.2Q63.28 49.12 61.79 46.63Q60.3 44.14 57.79 42.65Q55.27 41.16 52.25 41.16Q49.17 41.16 46.68 42.65Q44.19 44.14 42.7 46.63Q41.21 49.12 41.21 52.2Q41.21 55.22 42.7 57.74Q44.19 60.25 46.68 61.74Q49.17 63.23 52.25 63.23Z" />
+    </symbol>
+    <symbol id="s-down" viewBox="-6 -6 99.75 63.12">
+      <path
+        d="M43.9 51.12Q40.99 51.12 38.62 48.78L1.88 11.21Q0.95 10.25 0.47 9.11Q0 7.97 0 6.63Q0 4.78 0.88 3.27Q1.76 1.76 3.24 0.88Q4.72 0 6.55 0Q9.28 0 11.34 2.04L46.13 37.75L41.7 37.75L76.42 2.04Q78.49 0 81.21 0Q83.03 0 84.51 0.88Q85.99 1.76 86.87 3.27Q87.75 4.78 87.75 6.63Q87.75 9.3 85.86 11.17L49.15 48.78Q47.99 49.96 46.7 50.53Q45.4 51.11 43.9 51.12Z" />
+    </symbol>
+    <symbol id="s-pause" viewBox="-6 -6 71.57 92.76">
+      <path
+        d="M6.49 80.76Q3.27 80.76 1.64 79.1Q0 77.44 0 74.22L0 6.49Q0 3.27 1.64 1.64Q3.27 0 6.49 0L17.63 0Q20.8 0 22.46 1.56Q24.12 3.12 24.12 6.49L24.12 74.22Q24.12 77.44 22.46 79.1Q20.8 80.76 17.63 80.76ZM41.99 80.76Q38.77 80.76 37.11 79.1Q35.45 77.44 35.45 74.22L35.45 6.49Q35.45 3.27 37.11 1.64Q38.77 0 41.99 0L53.08 0Q56.3 0 57.93 1.56Q59.57 3.12 59.57 6.49L59.57 74.22Q59.57 77.44 57.93 79.1Q56.3 80.76 53.08 80.76Z" />
+    </symbol>
+    <symbol id="s-play" viewBox="-6 -6 84.9 94.03">
+      <path
+        d="M0 74.9L0 7.13Q0 3.47 1.81 1.73Q3.61 0 6.1 0Q8.3 0 10.6 1.27L67.48 34.52Q70.51 36.28 71.7 37.67Q72.9 39.06 72.9 41.02Q72.9 42.92 71.7 44.34Q70.51 45.75 67.48 47.51L10.6 80.76Q8.3 82.03 6.1 82.03Q3.61 82.03 1.81 80.27Q0 78.52 0 74.9Z" />
+    </symbol>
+    <symbol id="s-wave" viewBox="-8 -8 110.71 95.98">
+      <path
+        d="M4.55 50.58Q2.65 50.58 1.32 49.24Q0 47.9 0 45.96L0 34.02Q0 32.08 1.32 30.71Q2.65 29.34 4.55 29.34Q6.52 29.34 7.88 30.71Q9.24 32.08 9.24 34.02L9.24 45.96Q9.24 47.9 7.88 49.24Q6.52 50.58 4.55 50.58ZM21.66 62.08Q19.73 62.08 18.41 60.74Q17.09 59.4 17.09 57.48L17.09 22.5Q17.09 20.58 18.41 19.21Q19.73 17.83 21.66 17.83Q23.65 17.83 24.98 19.21Q26.32 20.58 26.32 22.5L26.32 57.48Q26.32 59.4 24.98 60.74Q23.65 62.08 21.66 62.08ZM38.74 79.98Q36.81 79.98 35.5 78.62Q34.19 77.26 34.19 75.34L34.19 4.65Q34.19 2.73 35.5 1.36Q36.81 0 38.74 0Q40.73 0 42.08 1.36Q43.43 2.73 43.43 4.65L43.43 75.34Q43.43 77.26 42.08 78.62Q40.73 79.98 38.74 79.98ZM55.86 55.73Q53.93 55.73 52.6 54.4Q51.28 53.07 51.28 51.13L51.28 28.81Q51.28 26.89 52.6 25.55Q53.93 24.2 55.86 24.2Q57.8 24.2 59.16 25.55Q60.51 26.89 60.51 28.81L60.51 51.13Q60.51 53.07 59.16 54.4Q57.8 55.73 55.86 55.73ZM72.98 69.6Q71.01 69.6 69.69 68.25Q68.36 66.9 68.36 65L68.36 15Q68.36 13.09 69.69 11.72Q71.01 10.35 72.98 10.35Q74.92 10.35 76.26 11.72Q77.6 13.09 77.6 15L77.6 65Q77.6 66.9 76.26 68.25Q74.92 69.6 72.98 69.6ZM90.06 50.15Q88.1 50.15 86.78 48.8Q85.47 47.45 85.47 45.55L85.47 35.13Q85.47 33.22 86.78 31.85Q88.1 30.48 90.06 30.48Q92.01 30.48 93.36 31.85Q94.71 33.22 94.71 35.13L94.71 45.55Q94.71 47.45 93.36 48.8Q92.01 50.15 90.06 50.15Z" />
+    </symbol>
+    <symbol id="s-rec" viewBox="-8 -8 117.86 117.86">
+      <path
+        d="M50.93 101.86Q40.38 101.86 31.15 97.88Q21.92 93.9 14.92 86.89Q7.91 79.88 3.96 70.68Q0 61.47 0 50.93Q0 40.38 3.96 31.15Q7.91 21.92 14.92 14.92Q21.92 7.91 31.15 3.96Q40.38 0 50.93 0Q61.47 0 70.7 3.96Q79.93 7.91 86.91 14.92Q93.9 21.92 97.88 31.15Q101.86 40.38 101.86 50.93Q101.86 61.47 97.88 70.68Q93.9 79.88 86.91 86.89Q79.93 93.9 70.7 97.88Q61.47 101.86 50.93 101.86ZM50.98 70.9Q56.49 70.9 61.04 68.19Q65.58 65.48 68.29 60.91Q71 56.35 71 50.83Q71 45.26 68.29 40.72Q65.58 36.18 61.04 33.47Q56.49 30.76 50.98 30.76Q45.41 30.76 40.87 33.47Q36.33 36.18 33.62 40.72Q30.91 45.26 30.91 50.83Q30.91 56.35 33.62 60.91Q36.33 65.48 40.87 68.19Q45.41 70.9 50.98 70.9Z" />
+    </symbol>
+    <symbol id="s-plus" viewBox="-8 -8 98.61 98.61">
+      <path
+        d="M47.62 76.34Q47.62 78.91 45.76 80.76Q43.91 82.61 41.3 82.61Q38.69 82.61 36.87 80.76Q35.04 78.91 35.04 76.34L35.04 6.28Q35.04 3.7 36.87 1.85Q38.69 0 41.3 0Q43.91 0 45.76 1.85Q47.62 3.7 47.62 6.28ZM6.28 47.58Q3.7 47.58 1.85 45.75Q0 43.91 0 41.3Q0 38.69 1.85 36.84Q3.7 34.99 6.28 34.99L76.34 34.99Q78.91 34.99 80.76 36.84Q82.61 38.69 82.61 41.3Q82.61 43.91 80.76 45.75Q78.91 47.58 76.34 47.58Z" />
+    </symbol>
+    <symbol id="s-video" viewBox="-8 -8 139.45 98.56">
+      <path
+        d="M20.26 82.56Q10.59 82.56 5.29 77.62Q0 72.68 0 63.28L0 19.79Q0 10.39 5.43 5.2Q10.87 0 20.26 0L70.89 0Q80.55 0 85.85 5.19Q91.15 10.38 91.15 19.76L91.15 62.76Q91.15 72.17 85.85 77.37Q80.55 82.56 70.89 82.56ZM22.03 72.84L69.07 72.84Q74.61 72.84 77.69 69.88Q80.76 66.93 80.76 61.22L80.76 21.35Q80.76 15.63 77.72 12.65Q74.68 9.67 69.12 9.67L22.03 9.67Q16.46 9.67 13.42 12.58Q10.38 15.49 10.38 21.35L10.38 61.22Q10.38 66.93 13.42 69.88Q16.46 72.84 22.03 72.84ZM89.16 27.19L108.16 11.07Q110.04 9.5 111.9 8.51Q113.77 7.53 115.67 7.53Q119.12 7.53 121.28 9.8Q123.45 12.06 123.45 15.82L123.45 67.14Q123.45 70.89 121.28 73.15Q119.12 75.42 115.67 75.42Q113.77 75.42 111.9 74.44Q110.04 73.47 108.16 71.88L89.16 55.72L89.16 44.58L111.83 63.01Q112.14 63.2 112.39 63.36Q112.64 63.52 112.91 63.52Q113.68 63.52 113.68 62.52L113.68 20.45Q113.68 19.42 112.91 19.42Q112.64 19.42 112.39 19.57Q112.14 19.73 111.83 19.94L89.16 38.39Z" />
+    </symbol>
+  </svg>
+
+  <header>
+    <!-- Hoy's wordmark (hoy-logo.svg), where Monocle's bar has its mark -->
+    <a class="mini" href="#top" aria-label="Hoy"><svg class="logo" viewBox="0 0 43 25" aria-hidden="true">
+        <path
+          d="M39.9375 4.57129C41.2547 4.57129 42.1719 5.42424 42.1719 6.6123C42.1718 6.99971 42.0553 7.56793 41.9004 8.00684L38.0264 18.8027C36.6704 22.638 34.7977 24.1103 31.3369 24.1104C29.4 24.1103 28.3408 23.3608 28.3408 22.0049C28.3409 21.1011 28.9743 20.5459 29.9814 20.5459C30.2008 20.5459 30.3686 20.5586 30.5879 20.5586C31.1431 20.5586 31.8016 20.4037 32.2148 19.7842L32.332 19.5127L30.0361 13.3926C29.8712 12.9529 29.8065 12.4832 29.8105 12.0137C29.8267 10.1341 29.4445 8.23226 28.5137 6.59961C28.2156 6.07693 28.1288 5.39376 28.6162 5.04102C29.0261 4.74438 29.557 4.57129 30.1494 4.57129C31.376 4.57138 31.9956 5.08829 32.3701 6.45703L35.0049 15.4971H35.082L37.7168 6.40527C38.0784 5.13984 38.7625 4.57138 39.9375 4.57129Z" />
+        <path
+          d="M21.3184 4.5332C25.7089 4.53335 28.5107 7.28442 28.5107 11.8945C28.5106 16.5948 25.7475 19.2674 21.3184 19.2676C16.8891 19.2676 14.1252 16.582 14.125 11.8945C14.125 7.29721 16.9535 4.5332 21.3184 4.5332ZM23.8076 11.3184C23.224 8.85572 21.9139 7.63974 20.3936 8C18.8857 8.35731 18.2602 10.0322 18.8438 12.4951C19.4363 14.9956 20.7102 16.167 22.2432 15.8037C23.7633 15.4432 24.4001 13.8187 23.8076 11.3184Z"
+          fill-rule="evenodd" clip-rule="evenodd" />
+        <path
+          d="M2.24707 0C3.66739 3.08833e-05 4.48127 0.852152 4.48145 2.33691V7.51562H4.57129C5.29448 5.63028 6.83194 4.59766 8.97559 4.59766C11.0876 4.59779 12.5675 5.49854 13.3096 7.09961C13.4697 7.44524 13.4409 7.84083 13.3174 8.20117C12.9279 9.33685 12.7354 10.5812 12.7354 11.8936C12.7354 13.5924 13.0429 15.1764 13.6807 16.5596C13.7906 16.798 13.8612 17.058 13.8271 17.3184C13.659 18.6043 12.7759 19.2285 11.5703 19.2285C10.2275 19.2283 9.28516 18.4537 9.28516 16.8525V10.8994C9.28516 9.31102 8.49723 8.32911 6.98633 8.3291C5.44963 8.32913 4.58399 9.42748 4.58398 11.0029V16.8525C4.58398 18.4538 3.62886 19.2285 2.29883 19.2285C0.955793 19.2285 2.96867e-06 18.4538 0 16.8525V2.32422C0.000105809 0.852221 0.826648 4.91184e-06 2.24707 0Z" />
+      </svg></a>
+
+    <nav class="controls" aria-label="Hoy">
+      <a href="https://gethoy.app/why">why Hoy?</a>
+      <a class="follow" href="https://x.com/heyiamdk">follow on X</a>
+      <a class="news" href="https://gethoy.app/changelog">what's new <span class="ver">1.0.1</span></a>
+      <a class="btn btn--soft btn--sm swap" href="#pricing"><span class="sw"><span class="sw-a">Buy Pro</span><span
+            class="sw-b" aria-hidden="true"><span>$29 <s>$39</s></span></span></span></a>
+      <span class="get"><a class="btn btn--ink btn--sm swap" href="https://files.heyiam.dk/updates/Hoy.dmg"
+          aria-label="Download for Mac"><svg viewBox="0 0 14 17" aria-hidden="true">
+            <path
+              d="M11.6 9c0-2 1.7-3 1.8-3a3.9 3.9 0 0 0-3-1.6c-1.3-.1-2.5.8-3.1.8-.7 0-1.6-.8-2.7-.7A4 4 0 0 0 1.2 6.5c-1.4 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.5 2 1-.1 1.4-.6 2.6-.6s1.5.6 2.6.6c1.1 0 1.8-1 2.4-2a8.4 8.4 0 0 0 1.1-2.3A3.5 3.5 0 0 1 11.6 9ZM9.6 3c.6-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.7-.4 2.3-1.1Z" />
+          </svg><span class="sw"><span class="sw-a"><span class="get-more">Download for </span>Mac</span><span
+              class="sw-b" aria-hidden="true">It's free</span></span></a><a class="btn btn--soft btn--ios btn--sm swap"
+          href="https://testflight.apple.com/join/1TF3cGuB" aria-label="iOS / iPadOS Beta on TestFlight"><svg
+            aria-hidden="true">
+            <use href="#s-appstore" />
+          </svg><span class="sw"><span class="sw-a">iOS<span class="get-more"> / iPadOS</span></span><span class="sw-b"
+              aria-hidden="true">On TestFlight</span></span> <i class="pro">Beta</i></a></span>
+    </nav>
+  </header>
+
+  <div class="edge edge-t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main id="main">
+
+    <!-- the film: the app's own hello, carried on by the scroll (hoy.js). A crowd floats up, Dominik's face comes up
+       over what he says; three of the crowd land beside it, the menu bar forms round them, and the four things he
+       names are done one after another, each by the app itself.
+       Without scripts, or with reduced motion, only the words are here. -->
+    <section class="film" id="top" aria-labelledby="hello-h">
+      <div class="film-pin">
+        <div class="crowd" id="crowd" aria-hidden="true"></div>
+
+        <div class="hello" id="hello">
+          <span class="hello-face" aria-hidden="true"><span class="hello-fly"><span class="hello-bob"><i
+                  class="hello-sonar"></i>
+                <picture>
+                  <source srcset="assets/img/people/dominik.avif" type="image/avif"><img
+                    src="assets/img/people/dominik.jpg" width="512" height="512" alt="" fetchpriority="high"
+                    decoding="sync">
+                </picture>
+              </span></span></span>
+          <h1 class="narr" id="hello-h"><span class="rot"><span class="np">Drop anything to anyone.<br>From your menu
+                bar.</span><span class="np" aria-hidden="true" data-alt>For small teams on Apple.<br>Where Slack is
+                overkill.</span></span> <span class="np">No sign-up.<br data-pause>Just your iCloud.</span></h1>
+          <p class="ctas"><span class="duo"><a class="btn btn--ink swap"
+                href="https://files.heyiam.dk/updates/Hoy.dmg"><svg viewBox="0 0 14 17" aria-hidden="true">
+                  <path
+                    d="M11.6 9c0-2 1.7-3 1.8-3a3.9 3.9 0 0 0-3-1.6c-1.3-.1-2.5.8-3.1.8-.7 0-1.6-.8-2.7-.7A4 4 0 0 0 1.2 6.5c-1.4 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.5 2 1-.1 1.4-.6 2.6-.6s1.5.6 2.6.6c1.1 0 1.8-1 2.4-2a8.4 8.4 0 0 0 1.1-2.3A3.5 3.5 0 0 1 11.6 9ZM9.6 3c.6-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.7-.4 2.3-1.1Z" />
+                </svg><span class="sw"><span class="sw-a">Download for Mac</span><span class="sw-b"
+                    aria-hidden="true">It's free</span></span></a><a class="btn btn--soft btn--ios swap"
+                href="https://testflight.apple.com/join/1TF3cGuB"><svg aria-hidden="true">
+                  <use href="#s-appstore" />
+                </svg><span class="sw"><span class="sw-a">iOS / iPadOS</span><span class="sw-b" aria-hidden="true">On
+                    TestFlight</span></span> <i class="pro">Beta</i></a></span><span class="fine">macOS, iOS, iPadOS
+              26+</span></p>
+        </div>
+
+        <!-- Hoy itself, drawn at the app's sizes in points and moved as a whole by the film's camera -->
+        <div class="hoy" id="hoy" aria-hidden="true">
+          <!-- the Mac's own menu bar items either side of the faces, so the row reads as what it is -->
+          <div class="mb" id="mb">
+            <span class="mb-l"><svg class="mb-i mb-hotspot" style="--k:1">
+                <use href="#s-hotspot" />
+              </svg><svg class="mb-i mb-battery" style="--k:0">
+                <use href="#s-battery" />
+              </svg></span>
+            <span class="mb-r"><svg class="mb-i mb-control" style="--k:0">
+                <use href="#s-control" />
+              </svg><b class="mb-i mb-clock" style="--k:1">09:41</b></span>
+          </div>
+
+          <!-- Hoy's faces: his own first, as the personal channel is in the app (a file aimed at it reads "Drop to Me"),
+             then three spots that three of the crowd come and take (who, is drawn on every load). Every picture is
+             decoded before it is drawn: left to Safari, a face hidden for a while comes back blank -->
+          <div class="hs" id="strip">
+            <span class="hf" data-id="new" data-name="Me"><i class="hf-pic">
+                <picture>
+                  <source srcset="assets/img/people/dominik.avif" type="image/avif"><img
+                    src="assets/img/people/dominik.jpg" width="512" height="512" alt="" decoding="sync">
+                </picture>
+              </i></span>
+            <span class="hf is-wait" data-id="s0" style="--n:0"><b class="hf-sonar"><i></i></b><i class="hf-spot"></i><i
+                class="hf-pic"><img width="192" height="192" alt="" decoding="sync"></i></span>
+            <span class="hf is-wait" data-id="s1" style="--n:1"><b class="hf-sonar"><i></i></b><i class="hf-spot"></i><i
+                class="hf-pic"><img width="192" height="192" alt="" decoding="sync"></i><button class="hf-peek"
+                type="button" tabindex="-1">HOY30OFF<i class="hf-peek-ico"><svg class="pk-copy">
+                    <use href="#s-copy" />
+                  </svg><svg class="pk-tick">
+                    <use href="#s-tick" />
+                  </svg></i></button></span>
+            <span class="hf is-wait" data-id="s2" style="--n:2"><b class="hf-sonar"><i></i></b><i class="hf-spot"></i><i
+                class="hf-pic"><img width="192" height="192" alt="" decoding="sync"></i></span>
+          </div>
+
+          <!-- the card: one glass surface that is the catcher, then the channel -->
+          <div class="hc" id="card" data-channel="chan">
+            <div class="hc-glass"><canvas class="hc-glow" width="64" height="64"></canvas></div>
+            <div class="hk" id="catch"><canvas class="hk-field"></canvas><span class="hk-label"><span
+                  class="hk-name">Drop</span></span></div>
+            <!-- a take while it is being said (hold a face): its bars, the time, and the words as they come -->
+            <div class="tk" id="take">
+              <div class="tk-row"><span class="tk-bars"></span><b class="tk-time">0:00</b></div>
+              <p class="tk-words">Hold a face and just say it. Hoy writes it down as you talk.</p>
+            </div>
+
+            <div class="hc-in">
+              <div class="hh">
+                <i class="hh-face"><img width="192" height="192" alt="" decoding="sync"></i>
+                <span class="hh-who"><b class="hh-name"></b><span class="hh-line"><i class="on"></i>Active
+                    now</span></span>
+                <span class="hh-btn"><svg>
+                    <use href="#g-expand" />
+                  </svg></span>
+              </div>
+
+              <div class="ht" id="thread">
+                <!-- the channel of whoever the picture is dropped on: the picture under the day's time line, a note typed
+                   under it (hoy.js types these very words into the field first), then THEIR screen, on the left with their
+                   face (he drops the file, they record the video; the picture is Monocle's desktop, off
+                   its site), already dropped, under a time line of its own, and a to-do. The times here and in the menu
+                   bar are stand-ins: hoy.js writes the visitor's own -->
+                <ol class="ht-list" data-channel="mark">
+                  <li class="htm" data-id="t1" hidden>Today 09:41</li>
+                  <li class="hd hd--me" data-id="photo" hidden>
+                    <div class="hd-body">
+                      <div class="hb hb--photo">
+                        <picture>
+                          <source data-srcset="assets/img/drop-photo.avif" type="image/avif"><img
+                            data-src="assets/img/drop-photo.jpg" width="900" height="600" alt="" decoding="sync">
+                        </picture>
+                      </div>
+                    </div>
+                    <i class="hd-face">
+                      <picture>
+                        <source srcset="assets/img/people/dominik.avif" type="image/avif"><img
+                          src="assets/img/people/dominik.jpg" width="512" height="512" alt="" decoding="sync">
+                      </picture>
+                    </i>
+                  </li>
+                  <li class="hd hd--me hd--more" data-id="note" hidden>
+                    <div class="hd-body">
+                      <div class="hb hb--note">
+                        <p>This is the one.</p>
+                      </div>
+                      <p class="rx"><span class="rx-chip">🔥</span></p>
+                    </div>
+                  </li>
+                  <li class="htm" data-id="t2" hidden>09:42</li>
+                  <li class="hd" data-id="screen" hidden>
+                    <i class="hd-face"><img width="192" height="192" alt="" decoding="sync"></i>
+                    <div class="hd-body">
+                      <div class="hb hb--take">
+                        <div class="hv hv--screen" id="screen">
+                          <span class="sc-q">
+                            <span class="sc-desk">
+                              <picture>
+                                <source data-srcset="assets/img/screen.avif" type="image/avif"><img
+                                  data-src="assets/img/screen.jpg" width="1440" height="900" alt="" decoding="sync">
+                              </picture>
+                            </span>
+                            <i class="sc-me"><img width="192" height="192" alt="" decoding="sync"></i>
+                            <svg class="sc-cur" viewBox="0 0 20 28">
+                              <use href="#g-pointer" />
+                            </svg>
+                            <span class="hv-time"><i class="hv-mark"><svg class="hv-play">
+                                  <use href="#s-play" />
+                                </svg><svg class="hv-pause">
+                                  <use href="#s-pause" />
+                                </svg></i><b>0:08</b></span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="hd hd--me" data-id="todo" hidden>
+                    <div class="hd-body">
+                      <div class="hb hb--note hb--todo">
+                        <p><i class="ho"><svg>
+                              <use href="#s-check" />
+                            </svg></i><span>Hold to talk</span></p>
+                        <p><i class="ho"><svg>
+                              <use href="#s-check" />
+                            </svg></i><span>Drop a file on a face</span></p>
+                        <p><i class="ho"><svg>
+                              <use href="#s-check" />
+                            </svg></i><span>Record your screen</span></p>
+                        <p><i class="ho"><svg>
+                              <use href="#s-check" />
+                            </svg></i><span>Hand over a to-do</span></p>
+                      </div>
+                      <p class="rl"><svg>
+                          <use href="#s-bell" />
+                        </svg>Reminder tomorrow, 9:00</p>
+                    </div>
+                    <i class="hd-face">
+                      <picture>
+                        <source srcset="assets/img/people/dominik.avif" type="image/avif"><img
+                          src="assets/img/people/dominik.jpg" width="512" height="512" alt="" decoding="sync">
+                      </picture>
+                    </i>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- the composer: a note field, four chips and Drop -->
+              <div class="hm" id="composer">
+                <div class="hm-bed">
+                  <p class="hm-field"><span class="hm-ph">Note…</span><span class="hm-text"></span><i
+                      class="hm-caret"></i></p>
+                  <div class="hm-row">
+                    <span class="hm-chip"><svg class="hm-wave">
+                        <use href="#s-wave" />
+                      </svg></span>
+                    <span class="hm-chip"><svg class="hm-rec">
+                        <use href="#s-rec" />
+                      </svg></span>
+                    <span class="hm-chip"><svg class="hm-plus">
+                        <use href="#s-plus" />
+                      </svg></span>
+                    <span class="hm-chip hm-chip--video"><svg class="hm-video">
+                        <use href="#s-video" />
+                      </svg></span>
+                    <span class="hm-chip hm-chip--trash"><svg class="hm-trash">
+                        <use href="#g-trash" />
+                      </svg></span>
+                    <span class="hm-drop"><b>Drop</b> <u>⏎</u></span>
+                  </div>
+                </div>
+              </div>
+              <!-- the video button's menu (opens upward over the thread here: the card is low on the stage): FaceTime
+                 everyone in the channel, or one person. hoy.js writes this visit's people into it -->
+              <ul class="hm-menu" id="ftmenu">
+                <li><i class="hm-mf"><img width="192" height="192" alt="" decoding="sync"></i><span>FaceTime
+                    <b></b></span></li>
+                <li class="hm-rule"></li>
+                <li class="hm-all"><i class="hm-mf"><img width="192" height="192" alt="" decoding="sync"><b
+                      class="hm-group"><svg viewBox="0 0 20 14">
+                        <circle cx="7" cy="4" r="2.6" />
+                        <circle cx="14" cy="4.6" r="2.2" />
+                        <path
+                          d="M1.5 12.2C1.5 9.4 3.8 8 7 8s5.5 1.4 5.5 4.2c0 .6-.4.8-1 .8h-9c-.6 0-1-.2-1-.8Zm12.4-3.8c2.6.1 4.6 1.2 4.6 3.5 0 .6-.3 1-.9 1h-3.3c.2-.4.3-.8.3-1.3 0-1.3-.5-2.4-1.2-3.2.2 0 .4 0 .5 0Z" />
+                      </svg></b></i><span>FaceTime everyone</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- what the menu bar is, said once it is all there is on the stage, where the hello's words stood. Under it,
+           small, whose app this is: a link, so it is not hidden from a screen reader as the film's own words are
+           (those are told in the paragraph under the film) -->
+        <div class="mid" id="mid">
+          <p class="narr" aria-hidden="true"><span class="st">Hoy puts your people in your Mac's menu bar.</span> <span
+              class="st">Hold a face to talk, drop files on it, show your screen, or start a FaceTime call, without
+              opening another app.</span> <span class="st">Private. Simple. Fun.</span></p>
+          <p class="fine">From the maker of <a href="https://trymonocle.app">Monocle</a></p>
+        </div>
+
+        <!-- what he says while the app does it: one line at a time, in the hello's type -->
+        <p class="cap narr" id="cap" aria-hidden="true"><span class="np">Hold to talk. It writes itself
+            down.</span><span class="np">Drop a file on a face.</span><span class="np">FaceTime anyone, or
+            everyone.</span><span class="np">Record your screen, face on top.</span><span class="np">Hand over a
+            to-do.</span><span class="np">Work with channel files in Finder.<i class="pro">Pro</i></span></p>
+
+        <!-- "Work with channel files in Finder." (Pro): the channels as the folders they are in Finder, with no window
+           round them: only Finder's back and forward at their top left.
+           His own channel's
+           folder and the three of the menu bar, each wearing its face the way the app draws it (the pictures are made
+           by tools/folderart.swift). One is opened with a double click, and its files take the folders' places, one row
+           of them: what was dropped in that channel in the film (the picture, the screen), named as the app names
+           them, and two of other kinds. The icons are this Mac's own. hoy.js names the three, stamps the recordings
+           and runs it -->
+        <div class="fw" id="finder" aria-hidden="true">
+          <span class="fw-nav"><svg class="fw-back" viewBox="0 0 9 14">
+              <path d="M7.2 1.4 1.8 7l5.4 5.6" />
+            </svg><svg viewBox="0 0 9 14">
+              <path d="M1.8 1.4 7.2 7l-5.4 5.6" />
+            </svg></span>
+          <ul class="fw-grid fw-dirs">
+            <li><i class="fw-ico">
+                <picture>
+                  <source data-srcset="assets/img/finder/dominik.avif" type="image/avif"><img
+                    data-src="assets/img/finder/dominik.png" width="288" height="288" alt="" decoding="sync">
+                </picture>
+              </i><b><span>Me</span></b></li>
+            <li><i class="fw-ico">
+                <picture>
+                  <source type="image/avif"><img width="288" height="288" alt="" decoding="sync">
+                </picture>
+              </i><b><span></span></b></li>
+            <li><i class="fw-ico">
+                <picture>
+                  <source type="image/avif"><img width="288" height="288" alt="" decoding="sync">
+                </picture>
+              </i><b><span></span></b></li>
+            <li><i class="fw-ico">
+                <picture>
+                  <source type="image/avif"><img width="288" height="288" alt="" decoding="sync">
+                </picture>
+              </i><b><span></span></b></li>
+          </ul>
+          <ul class="fw-grid fw-files">
+            <li class="fw-shot"><i class="fw-ico">
+                <picture>
+                  <source data-srcset="assets/img/drop-photo.avif" type="image/avif"><img
+                    data-src="assets/img/drop-photo.jpg" width="900" height="600" alt="" decoding="sync">
+                </picture>
+              </i><b><span>Wallpaper.jpg</span></b></li>
+            <li class="fw-shot"><i class="fw-ico">
+                <picture>
+                  <source data-srcset="assets/img/screen.avif" type="image/avif"><img data-src="assets/img/screen.jpg"
+                    width="1280" height="800" alt="" decoding="sync">
+                </picture>
+              </i><b><span class="fw-rec" data-kind="Screen recording" data-ext="mov">Screen recording.mov</span></b>
+            </li>
+            <li class="fw-doc"><i class="fw-ico">
+                <picture>
+                  <source data-srcset="assets/img/finder/xcodeproj.avif" type="image/avif"><img
+                    data-src="assets/img/finder/xcodeproj.png" width="288" height="288" alt="" decoding="sync">
+                </picture>
+              </i><b><span>Hoy.xcodeproj</span></b></li>
+            <li class="fw-doc"><i class="fw-ico">
+                <picture>
+                  <source data-srcset="assets/img/finder/zip.avif" type="image/avif"><img
+                    data-src="assets/img/finder/zip.png" width="288" height="288" alt="" decoding="sync">
+                </picture>
+              </i><b><span>Assets.zip</span></b></li>
+          </ul>
+          <svg class="fw-ptr" viewBox="0 0 20 28">
+            <use href="#g-pointer" />
+          </svg>
+        </div>
+
+        <!-- the ending: how your people get in, in a line, and under it, quietly, who does what. Then Download, and the faces -->
+        <div class="fin" id="fin">
+          <p class="narr"><span class="np"><svg class="lk" viewBox="-6 -6 118.1 118.16" aria-hidden="true">
+                <use href="#s-link" />
+              </svg>A link is all it takes.</span><span class="np lo">You share it. They join.</span></p>
+          <p class="ctas duo">
+            <a class="btn btn--ink swap" href="https://files.heyiam.dk/updates/Hoy.dmg"><svg viewBox="0 0 14 17"
+                aria-hidden="true">
+                <path
+                  d="M11.6 9c0-2 1.7-3 1.8-3a3.9 3.9 0 0 0-3-1.6c-1.3-.1-2.5.8-3.1.8-.7 0-1.6-.8-2.7-.7A4 4 0 0 0 1.2 6.5c-1.4 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.5 2 1-.1 1.4-.6 2.6-.6s1.5.6 2.6.6c1.1 0 1.8-1 2.4-2a8.4 8.4 0 0 0 1.1-2.3A3.5 3.5 0 0 1 11.6 9ZM9.6 3c.6-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-1 1.5-.8 2.4.9.1 1.7-.4 2.3-1.1Z" />
+              </svg><span class="sw"><span class="sw-a">Download for Mac</span><span class="sw-b"
+                  aria-hidden="true">It's free</span></span></a>
+            <a class="btn btn--soft btn--ios swap" href="https://testflight.apple.com/join/1TF3cGuB"><svg
+                aria-hidden="true">
+                <use href="#s-appstore" />
+              </svg><span class="sw"><span class="sw-a">iOS / iPadOS</span><span class="sw-b" aria-hidden="true">On
+                  TestFlight</span></span> <i class="pro">Beta</i></a>
+          </p>
+          <p class="fine">macOS, iOS, iPadOS 26+</p>
+        </div>
+
+        <!-- the file that gets dropped, the pointer carrying it, and the faces of the ending -->
+        <div class="fly" id="fly" aria-hidden="true"><span class="fly-pic">
+            <picture>
+              <source data-srcset="assets/img/drop-photo.avif" type="image/avif"><img
+                data-src="assets/img/drop-photo.jpg" width="900" height="600" alt="" decoding="sync">
+            </picture>
+          </span><svg class="fly-ptr" viewBox="0 0 20 28">
+            <use href="#g-pointer" />
+          </svg></div>
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <span class="cue" aria-hidden="true"></span>
+      </div>
+      <p class="sr">What the page shows as you scroll: a crowd of faces floats up and Dominik's face says hello. Three
+        of the crowd come and settle beside it, the Mac's own menu bar items appear either side, and the row becomes
+        what Hoy is: your people, on top of everything you do. One of them drops a note, and it shows for a moment under
+        their face: HOY30OFF, a discount code for Hoy Pro, which a click copies. That face is held and a voice note
+        writes itself down as it is said. Then a picture is carried under the faces, a card of dots opens and names
+        whose face it is under, and the picture lands in that person's channel under a quiet line with the time. A note
+        is typed under it and dropped with Return, and gets a fire back. The video button in the note field is clicked
+        and its menu opens: FaceTime everyone, or one person, and everyone is picked. A screen recording follows and
+        plays, its time counting, and a to-do with a reminder on it, which ticks itself off. Then Finder: with Hoy Pro
+        every channel is a folder there, with its face on it. One is opened, and inside are the picture and the screen
+        recording dropped in that channel, next to a couple of other files. Last, two lines: a link is all it takes. You
+        share it, they join. Hold to talk. It writes itself down. Drop a file on a face. FaceTime anyone, or everyone.
+        Record your screen, face on top. Hand over a to-do. Work with channel files in Finder.</p>
+    </section>
+
+    <section class="block wrap pricing" id="pricing" aria-labelledby="pricing-h">
+      <div class="pricing-pin">
+        <h2 class="say steps" id="pricing-h"><span class="tier">Hoy is free. <span class="st">Host up to 3 channels.<br
+                class="wide"> Join as many as you like.</span></span> <span class="tier">Hoy Pro. <span class="st"
+              data-enter>Host unlimited channels.</span> <span class="st">Channels as Finder folders.</span> <span
+              class="st">Each channel in its face's colors.</span> <span class="st own">All future Pro features.</span>
+            <span class="st lo own">Pay once, no renewals.</span></span></h2>
+        <p class="ctas">
+          <a class="btn btn--ink"
+            href="https://buy.polar.sh/polar_cl_dtsp4YCSQK1J7ZnkDWutgGvIYfLIATsMDhvbQ11qzKS"><span>Buy Pro · $29
+              <s>$39</s></span></a>
+        </p>
+        <p class="fine">One purchase covers every device on your iCloud account</p>
+      </div>
+    </section>
+
+    <!-- iPhone and iPad, in beta on TestFlight: under the Pro line, a phone on the app's home, the channel list, as a screenshot of
+       the iPhone build has it: the title with its chevron and dot, a row a channel (its face, its name, when, and the
+       strip of its latest drops: the newest readable, the ones before it as glimpses), the list fading into the foot,
+       the bar. It opens nothing. hoy.js writes this
+       visit's people over the stand-ins here and pulses two faces. With scripts the section is tall and its stage
+       sticks: the phone comes closer at its top, an unread drop arrives at the front of two strips, and the phone's
+       lower part fades into the page. The phone is drawn, not a photograph; nothing in it can be touched -->
+    <section class="block wrap ios" id="ios" aria-labelledby="ios-h">
+      <div class="ios-pin">
+        <div class="ios-say">
+          <h2 class="say" id="ios-h"><span class="own">Your channels go where you go.</span><br class="wide"> <span
+              class="lo own">Now on iPhone and iPad.</span></h2>
+          <p class="ctas"><a class="btn btn--soft btn--ios swap" href="https://testflight.apple.com/join/1TF3cGuB"><svg
+                aria-hidden="true">
+                <use href="#s-appstore" />
+              </svg><span class="sw"><span class="sw-a">iOS / iPadOS</span><span class="sw-b" aria-hidden="true">On
+                  TestFlight</span></span> <i class="pro">Beta</i></a></p>
+        </div>
+        <div class="phone" id="phone" aria-hidden="true">
+          <i class="phone-key phone-key--action"></i><i class="phone-key phone-key--up"></i><i
+            class="phone-key phone-key--down"></i><i class="phone-key phone-key--side"></i>
+          <i class="phone-island"></i>
+          <div class="phone-screen">
+            <div class="hoy ph">
+              <div class="ph-status"><b class="ph-clock">9:41</b><span class="ph-sys"><i
+                    class="ph-bars"><i></i><i></i><i></i><i></i></i><svg class="ph-batt">
+                    <use href="#s-battery" />
+                  </svg></span></div>
+              <div class="ph-list">
+                <h3 class="ph-title"><span>Channels</span><svg class="ph-down">
+                    <use href="#s-down" />
+                  </svg><i class="ph-new"></i></h3>
+                <ul class="ph-rows">
+                  <li class="ph-row" data-who="goal"><i class="ph-face"><b class="ph-sonar"><i></i></b><span
+                        class="ph-pic"><img src="assets/img/people/christopher.jpg" width="192" height="192" alt=""
+                          loading="lazy"></span></i>
+                    <div class="ph-col">
+                      <p class="ph-name"><b>Christopher</b><span>8m</span></p>
+                      <p class="ph-strip"><span class="ph-tile">✓ Hold to talk…</span><i
+                          class="ph-thumb ph-thumb--wide ph-thumb--video">
+                          <picture>
+                            <source srcset="assets/img/screen.avif" type="image/avif"><img src="assets/img/screen.jpg"
+                              width="1280" height="800" alt="" loading="lazy">
+                          </picture><svg class="ph-play">
+                            <use href="#s-play" />
+                          </svg>
+                        </i><span class="ph-tile">Thoughts on the new flow?</span><i class="ph-thumb">
+                          <picture>
+                            <source srcset="assets/img/drop-photo.avif" type="image/avif"><img
+                              src="assets/img/drop-photo.jpg" width="900" height="600" alt="" loading="lazy">
+                          </picture>
+                        </i></p>
+                    </div>
+                  </li>
+                  <li class="ph-row" data-who="group"><i class="ph-face ph-face--group"><span class="ph-pic"
+                        style="--x:.42;--y:.38;--d:.66"><img src="assets/img/people/rodrigo.jpg" width="192"
+                          height="192" alt="" loading="lazy"></span><span class="ph-pic"
+                        style="--x:.98;--y:.30;--d:.46"><img src="assets/img/people/kofi.jpg" width="192" height="192"
+                          alt="" loading="lazy"></span><span class="ph-pic" style="--x:.80;--y:.74;--d:.40"><img
+                          src="assets/img/people/finn.jpg" width="192" height="192" alt="" loading="lazy"></span></i>
+                    <div class="ph-col">
+                      <p class="ph-name"><b>Studio</b><span>12m</span></p>
+                      <p class="ph-strip"><span class="ph-tile"><b>Rodrigo:</b> See you at ten</span><i
+                          class="ph-thumb"><img src="assets/img/phone/w2.jpg" width="150" height="100" alt=""
+                            loading="lazy"></i><span class="ph-tile">Sure!</span></p>
+                    </div>
+                  </li>
+                  <li class="ph-row is-live" data-who="held"><i class="ph-face"><b class="ph-sonar"><i></i></b><span
+                        class="ph-pic"><img src="assets/img/people/mark.jpg" width="192" height="192" alt=""
+                          loading="lazy"></span></i>
+                    <div class="ph-col">
+                      <p class="ph-name"><b>Mark</b><span>21m</span></p>
+                      <p class="ph-strip"><span class="ph-tile"><svg class="ph-wave">
+                            <use href="#s-wave" />
+                          </svg>0:04 · Running ten minutes late, start without me.</span></p>
+                    </div>
+                  </li>
+                  <li class="ph-row" data-who="third"><i class="ph-face"><b class="ph-sonar"><i></i></b><span
+                        class="ph-pic"><img src="assets/img/people/sofia.jpg" width="192" height="192" alt=""
+                          loading="lazy"></span></i>
+                    <div class="ph-col">
+                      <p class="ph-name"><b>Sofia</b><span>1h</span></p>
+                      <p class="ph-strip"><span class="ph-tile ph-tile--pic"><i class="ph-file"><img
+                              src="assets/img/phone/w3.jpg" width="150" height="100" alt="" loading="lazy"></i>2
+                          photos</span><i class="ph-thumb"><img src="assets/img/phone/w4.jpg" width="150" height="100"
+                            alt="" loading="lazy"></i><span class="ph-tile ph-tile--pic"><i class="ph-file"><img
+                              src="assets/img/phone/monocle.png" width="60" height="60" alt=""
+                              loading="lazy"></i>Monocle<svg class="ph-link">
+                            <use href="#s-link" />
+                          </svg></span></p>
+                    </div>
+                  </li>
+                  <li class="ph-row is-live" data-who="x1"><i class="ph-face"><b class="ph-sonar"><i></i></b><span
+                        class="ph-pic"><img src="assets/img/people/josh.jpg" width="192" height="192" alt=""
+                          loading="lazy"></span></i>
+                    <div class="ph-col">
+                      <p class="ph-name"><b>Josh</b><span>2h</span></p>
+                      <p class="ph-strip"><span class="ph-tile">On it, new version is up</span><span
+                          class="ph-tile">Love that</span></p>
+                    </div>
+                  </li>
+                  <li class="ph-row" data-who="x2"><i class="ph-face"><b class="ph-sonar"><i></i></b><span
+                        class="ph-pic"><img src="assets/img/people/ashley.jpg" width="192" height="192" alt=""
+                          loading="lazy"></span></i>
+                    <div class="ph-col">
+                      <p class="ph-name"><b>Ashley</b><span>2h</span></p>
+                      <p class="ph-strip"><span class="ph-tile ph-tile--pic"><i class="ph-file"><img
+                              src="assets/img/phone/w1.jpg" width="150" height="100" alt=""
+                              loading="lazy"></i>Photo</span><span class="ph-tile"><svg class="ph-play">
+                            <use href="#s-play" />
+                          </svg><svg class="ph-wave">
+                            <use href="#s-wave" />
+                          </svg>0:14</span><span class="ph-tile">Sounds good</span></p>
+                    </div>
+                  </li>
+                </ul>
+                <div class="ph-bar"><svg>
+                    <use href="#s-search" />
+                  </svg><svg class="ph-plus">
+                    <use href="#s-plus" />
+                  </svg><svg>
+                    <use href="#s-gear" />
+                  </svg><i class="ph-me">
+                    <picture>
+                      <source srcset="assets/img/people/dominik.avif" type="image/avif"><img
+                        src="assets/img/people/dominik.jpg" width="512" height="512" alt="" loading="lazy">
+                    </picture>
+                  </i></div>
+              </div>
+              <i class="ph-home"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="questions" aria-labelledby="faq-h">
+      <h2 class="say" id="faq-h">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Why Hoy?</summary>
+          <p class="a">Remote work is dozens of tiny handoffs a day, and somehow each one takes more effort than it
+            should. I wanted them to feel like sliding something across a table, or leaning over for a word with the
+            person next to me. <a href="https://gethoy.app/why">Read the rest</a>.</p>
+        </details>
+        <details>
+          <summary>How does it work?</summary>
+          <p class="a">Hoy is built completely around Apple's CloudKit, the same way Apple syncs and shares your Photos
+            and Notes. Create a channel and it lives in your iCloud, so you're the host. Share its invite link with one
+            person and you have a 1-on-1 channel. Share the same link with more people and it becomes a group. Let
+            anyone with the link join, or invite only specific people by their Apple Account email or phone number for
+            extra privacy. You can join as many channels as you like and host three for free. <a href="#pricing">Hoy
+              Pro</a> makes hosting unlimited.</p>
+        </details>
+        <details>
+          <summary>Will it fill up my iCloud?</summary>
+          <p class="a">Only if you want it to. Otherwise channels clear up after themselves: drops are removed on their
+            own, based on the host's preference of 1 day, 3 days, 1 week (the default) or 1 month. Anything you want to
+            hold on to, mark it Keep and it stays. So there's no need to manage storage manually, and a channel stays
+            about what's going on now. Switch to Forever and everything you ever drop stays.</p>
+        </details>
+        <details>
+          <summary>Does it work with Slack, WhatsApp, Android or Windows?</summary>
+          <p class="a">No, and it never will. Hoy is Apple-only by design, built with privacy in mind: no third party
+            between you and your people, only the ecosystem you already trust. It needs an Apple device with an iCloud
+            account on both ends. If you and your people aren't in the Apple ecosystem, Hoy isn't your tool.</p>
+        </details>
+        <details>
+          <summary>Does it work with iMessage?</summary>
+          <p class="a">No, Hoy is its own thing. Apple has no public iMessage API, so a Mac app would need Full Disk
+            Access to read your messages and scripting to send them. Reactions, replies and voice notes would all break.
+            I'd rather build it properly.</p>
+        </details>
+        <details>
+          <summary>How private is it?</summary>
+          <p class="a">There's no Hoy server, on purpose: drops travel from your device to theirs through iCloud and
+            nothing else. I can't read them, and I couldn't hand them over if someone asked. The app has no analytics
+            and collects no data. On the Mac it checks for updates with <a
+              href="https://github.com/sparkle-project/Sparkle">Sparkle</a>, the standard almost every Mac app uses, and
+            a Pro key is checked with <a href="https://polar.sh/">Polar</a>.</p>
+        </details>
+        <details>
+          <summary>What about iPhone and iPad?</summary>
+          <p class="a">Hoy is designed around your Mac's menu bar. That's where the magic happens, and where Hoy is
+            really one of a kind. When you're away from your Mac, the iPhone and iPad apps step in: all of Hoy minus the
+            menu bar, for when you're on the move.</p>
+        </details>
+        <details>
+          <summary>What's next?</summary>
+          <p class="a">It's early, and that's the fun part. I use it every day with my people and I know the concept is
+            strong, but it's young and it will evolve a lot. I'm still learning what people reach for most, so tell me:
+            how you use it, what's missing, what feels off. Ideas, bugs, anything: <a
+              href="mailto:hello@gethoy.app">hello@gethoy.app</a></p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <p class="by">Built by <span class="me"><a href="https://www.heyiam.dk">Dominik Kandravý</a></span>. <span
+        class="also">Also building <span class="me"><a href="https://trymonocle.app">Monocle</a></span>.</span></p>
+    <nav aria-label="More"><a href="https://gethoy.app/changelog">what's new</a><a
+        href="https://gethoy.app/terms">terms</a><a href="https://gethoy.app/terms#privacy">privacy</a><a
+        href="https://x.com/heyiamdk">follow on X</a><a href="mailto:hello@gethoy.app">hello@gethoy.app</a></nav>
+  </footer>
+</body>
+
+</html>
